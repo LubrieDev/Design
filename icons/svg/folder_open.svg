@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Open folder</title>
+  <path d="M4.5,17.5V6.5Q4.5,4.5 6.5,4.5H10.5L12.7,7H19Q21,7 21,9V10.5"/>
+  <path d="M4.5,17.5Q4.5,19.5 6.3,19.5H20Q21.5,19.5 22,18.2L24.2,12Q24.7,10.5 23.2,10.5H9.3Q7.8,10.5 7.3,11.9L4.7,18.5"/>
+</svg>

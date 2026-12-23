@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Bug</title>
+  <path d="M9.5,11Q9.5,8 14,8Q18.5,8 18.5,11V15A4.5,4.5 0 0,1 9.5,15Z M14,12V19.5 M11,8.2A3,3 0 0,1 17,8.2"/>
+  <path d="M9.5,13.5H5.5 M18.5,13.5H22.5 M9.7,10.5L6.5,8 M18.3,10.5L21.5,8 M9.9,17L6.5,19.5 M18.1,17L21.5,19.5"/>
+</svg>

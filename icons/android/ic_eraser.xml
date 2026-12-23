@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/eraser.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M11,19.5L5.9,14.4Q4.7,13.2 5.9,12L13.6,4.3Q14.8,3.1 16,4.3L21.6,9.9Q22.8,11.1 21.6,12.3L14.4,19.5 M9.8,8.1L17.8,16.1 M11,19.5H22.5" />
+</vector>

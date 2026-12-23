@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Emoji</title>
+  <path d="M12,3.5A8.5,8.5 0 1,0 12,20.5A8.5,8.5 0 1,0 12,3.5Z"/>
+  <path d="M8.6,14Q12,17.4 15.4,14"/>
+  <path fill="currentColor" stroke="none" d="M9,8.6A1.1,1.1 0 1,0 9,10.8A1.1,1.1 0 1,0 9,8.6ZM15,8.6A1.1,1.1 0 1,0 15,10.8A1.1,1.1 0 1,0 15,8.6Z"/>
+</svg>

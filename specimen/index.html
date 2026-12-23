@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Design</title>
+<meta name="description" content="A design system for quiet interfaces: color, type, shape, icons, components and motion.">
+<script>
+  /* ?theme=dark|light forces a scheme before the first paint. */
+  const t = new URLSearchParams(location.search).get('theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+</script>
+<link rel="stylesheet" href="../tokens/web/design.css">
+<style>
+  /* Only the page itself. Every component comes from design.css. */
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  .wrap { box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+  .top { position: sticky; top: 0; z-index: 10; background: var(--ds-window); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+  .top__name { color: inherit; font-weight: 600; text-decoration: none; }
+  .top nav { display: flex; flex: 1; min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { flex: none; padding: 5px 10px; border-radius: var(--ds-radius-s); color: var(--ds-text-dim); text-decoration: none; transition: var(--ds-transition); }
+  .top nav a:hover { background: var(--ds-hover); color: var(--ds-text); }
+  .top nav a[aria-current] { color: var(--ds-text); background: var(--ds-selected); }
+
+  .intro { padding-block: 88px 72px; }
+  .intro h1 { max-width: 15em; margin: 0; font-size: clamp(34px, 5.4vw, 56px); line-height: 1.12; text-wrap: balance; }
+  .intro p { max-width: 38em; margin: 20px 0 0; color: var(--ds-text-dim); font-size: 17px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+  .accents { display: flex; flex-wrap: wrap; gap: 12px; }
+  .accents button { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--c); }
+  .accents button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ds-window), 0 0 0 5px var(--c); }
+
+  .part { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-block: 64px; border-top: 1px solid var(--ds-border); }
+  .part > header { position: sticky; top: 88px; align-self: start; }
+  .part h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .part > header p { margin: 8px 0 0; color: var(--ds-text-dim); }
+  .part h3 { margin: 40px 0 14px; font-size: 1em; }
+  .part h3:first-child { margin-top: 0; }
+  .hint { margin: -10px 0 14px; color: var(--ds-text-dim); }
+
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; margin: 0; }
+  .rules dt { font-weight: 600; }
+  .rules dd { margin: 4px 0 0; color: var(--ds-text-dim); }
+
+  .schemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .scheme { padding: 18px; border-radius: var(--ds-radius-l); background: var(--ds-window); color: var(--ds-text); box-shadow: 0 0 0 1px var(--ds-border); }
+  .scheme--light { color-scheme: light; }
+  .scheme--dark { color-scheme: dark; }
+  .scheme__level { margin-top: 12px; padding: 12px 14px; border-radius: var(--ds-radius-m); box-shadow: 0 0 0 1px var(--ds-border); }
+  .scheme__level .scheme__level { border-radius: var(--ds-radius-s); }
+  .scheme__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+  .swatch__chip { height: 48px; border-radius: var(--ds-radius-s); box-shadow: inset 0 0 0 1px var(--ds-border); }
+  .swatch b { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; }
+  .swatch span { color: var(--ds-text-dim); font-family: var(--ds-font-mono); font-size: 11px; }
+
+  .faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .face { padding: 24px; }
+  .face__sample { font-size: 72px; line-height: 1; }
+  .face p { margin: 16px 0 0; overflow-wrap: anywhere; }
+  .scale > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--ds-border); }
+  .scale small { color: var(--ds-text-dim); font-size: 12px; }
+
+  .shapes { display: flex; flex-wrap: wrap; gap: 16px; }
+  .shapes > div { display: grid; place-items: center; width: 92px; height: 72px; background: var(--ds-card); box-shadow: 0 0 0 1px var(--ds-border-strong); color: var(--ds-text-dim); font-size: 12px; }
+  .spaces { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+  .spaces > div { color: var(--ds-text-dim); font-size: 12px; text-align: center; }
+  .spaces i { display: block; width: var(--s); height: var(--s); margin: 0 auto 6px; border-radius: 2px; background: var(--ds-accent); }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px; }
+  .levels > div { padding: 18px; border-radius: var(--ds-radius-m); }
+  .levels small { display: block; color: var(--ds-text-dim); }
+
+  [data-group] + [data-group] { margin-top: 32px; }
+  .icon-tools { display: flex; align-items: center; gap: 16px; }
+  .icon-tools .ds-search { flex: 0 1 280px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px; margin-inline: -8px; }
+  .icons button { display: grid; justify-items: center; gap: 8px; min-width: 0; padding: 14px 4px 10px; border: 0; border-radius: var(--ds-radius-s); background: transparent; color: inherit; font: inherit; }
+  .icons button:hover { background: var(--ds-hover); }
+  .icons .ds-icon { --ds-icon-size: 30px; margin: 0; }
+  .icons span { max-width: 100%; color: var(--ds-text-dim); font-size: 11px; overflow-wrap: anywhere; }
+
+  .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 40px 32px; align-items: start; }
+  .demos > div { min-width: 0; }
+  .demos .wide { grid-column: 1 / -1; }
+  .demos h3 { margin: 0 0 14px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .row + .row { margin-top: 12px; }
+  .stack { display: grid; gap: 12px; }
+  label.row { gap: 8px; }
+  .gauge { position: relative; width: 150px; height: 150px; }
+  .gauge svg { width: 150px; height: 150px; rotate: 135deg; }
+  .gauge circle { fill: none; stroke: var(--ds-field-hover); stroke-width: 13; stroke-linecap: round; }
+  .gauge circle + circle { stroke: var(--ds-accent); }
+  .gauge div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .gauge b { font-size: 1.5em; }
+  .spark { width: 100%; height: 46px; margin-top: 4px; }
+  .spark .grid { stroke: var(--ds-border); }
+  .spark .line { fill: none; stroke: var(--ds-accent); stroke-width: 2; stroke-linejoin: round; }
+  .spark .area { fill: color-mix(in srgb, var(--ds-accent) 14%, transparent); }
+  .still { position: static; width: fit-content; }
+
+  .gestures { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+  .gestures button { display: grid; justify-items: center; gap: 10px; padding: 18px 6px 12px; border: 0; border-radius: var(--ds-radius-m); background: var(--ds-card); box-shadow: 0 0 0 1px var(--ds-border); color: inherit; font: inherit; }
+  .gestures .ds-icon { --ds-icon-size: 32px; margin: 0; }
+  .gestures span { color: var(--ds-text-dim); font-size: 12px; }
+
+  .screens { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 24px; align-items: start; }
+  .screen { overflow: hidden; border-radius: var(--ds-radius-l); background: var(--ds-window); box-shadow: 0 0 0 1px var(--ds-border), var(--ds-shadow-float); }
+  .screen .ds-app { grid-template-columns: 176px minmax(0, 1fr); height: 430px; }
+  .screen .ds-prose { padding: 8px 28px 28px; overflow-y: auto; font-size: 14px; }
+  .phone { position: relative; height: 430px; border-radius: 28px; }
+  .phone .ds-prose { padding: 32px 20px; font-size: 14px; }
+  .phone__nav { position: absolute; inset: auto 16px 16px; display: flex; justify-content: space-around; padding: 6px; border-radius: var(--ds-radius-full); background: var(--ds-card); box-shadow: 0 0 0 1px var(--ds-border), var(--ds-shadow-float); }
+
+  footer { padding-block: 40px 64px; border-top: 1px solid var(--ds-border); color: var(--ds-text-dim); }
+  footer .row { justify-content: space-between; }
+
+  @media (max-width: 900px) {
+    .part { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 48px; }
+    .part > header { position: static; max-width: 38em; }
+    .screens { grid-template-columns: minmax(0, 1fr); }
+    .phone { width: 236px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 20px; }
+    .top .wrap { gap: 12px; }
+    .intro { padding-block: 48px; }
+    .scale > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .screen .ds-app { grid-template-columns: minmax(0, 1fr); }
+    .screen .ds-sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="top__name" href="#top">Design</a>
+  <nav aria-label="Sections">
+    <a href="#principles">Principles</a>
+    <a href="#color">Color</a>
+    <a href="#type">Type</a>
+    <a href="#shape">Shape</a>
+    <a href="#icons">Icons</a>
+    <a href="#components">Components</a>
+    <a href="#motion">Motion</a>
+    <a href="#layout">Layout</a>
+  </nav>
+  <button class="ds-icon-btn" id="theme" title="Switch between light and dark"><i data-i="moon"></i></button>
+</div></div>
+
+<main id="top">
+
+<div class="wrap intro">
+  <h1 class="ds-display">A design system for quiet interfaces</h1>
+  <p>Neutral grays, hairlines, soft radii and light type, so that content leads. One accent marks what is interactive and active. This page is built with the system it describes.</p>
+  <div class="try">
+    <a class="ds-btn ds-btn--primary" style="text-decoration:none" href="#components">See the components</a>
+    <div class="accents" id="accents" role="group" aria-label="Accent"></div>
+  </div>
+</div>
+
+<section class="wrap" id="principles"><div class="part">
+  <header><h2>Principles</h2><p>What to decide with when no rule covers the case.</p></header>
+  <dl class="rules">
+    <div><dt>Content leads</dt><dd>The chrome steps back. Headers share the color of what is under them.</dd></div>
+    <div><dt>One color</dt><dd>The accent tells state. It never decorates and never fills a main button.</dd></div>
+    <div><dt>Lines, not shadows</dt><dd>A 1 px line defines every card. Only what floats casts a shadow.</dd></div>
+    <div><dt>Light weights</dt><dd>Text at 400, controls at 500, titles at 600. Nothing heavier.</dd></div>
+    <div><dt>Motion answers</dt><dd>Things move once, because something happened. Reduced motion turns it off.</dd></div>
+    <div><dt>Light and dark are equals</dt><dd>Same structure and measures. Only the values change.</dd></div>
+  </dl>
+</div></section>
+
+<section class="wrap" id="color"><div class="part">
+  <header><h2>Color</h2><p>Pure grays with no tint, three levels of text and a single hue.</p></header>
+  <div>
+    <h3>Both schemes, side by side</h3>
+    <div class="schemes" id="schemes"></div>
+    <h3>Surfaces</h3>
+    <div class="swatches" data-swatches="window sidebar card card-hover elevated code popover"></div>
+    <h3>Text, lines and states</h3>
+    <div class="swatches" data-swatches="text text-dim text-faint border border-strong hover selected field field-hover"></div>
+    <h3>Accent and primary action</h3>
+    <div class="swatches" data-swatches="accent accent-text accent-tint accent-tint-strong focus-ring primary primary-text"></div>
+    <h3>Success, warning and error</h3>
+    <div class="swatches" data-swatches="success warning error success-bg warning-bg error-bg"></div>
+    <h3>Content palette</h3>
+    <p class="hint">For syntax, charts and callout icons. Never for the interface itself.</p>
+    <div class="swatches" data-swatches="red orange yellow green cyan blue purple pink"></div>
+  </div>
+</div></section>
+
+<section class="wrap" id="type"><div class="part">
+  <header><h2>Type</h2><p>Fluvent, in two families: the sans for everything, the serif for large titles.</p></header>
+  <div>
+    <div class="faces">
+      <div class="ds-card face"><div class="face__sample">Aa</div><p><b>Fluvent Sans Serif</b><br><span class="ds-dim">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</span></p></div>
+      <div class="ds-card face" style="font-family:var(--ds-font-display)"><div class="face__sample">Aa</div><p><b>Fluvent Serif</b><br><span class="ds-dim">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</span></p></div>
+    </div>
+    <h3>Scale</h3>
+    <div class="scale">
+      <div><small>Display, 28 / 500</small><span class="ds-display">The shape of a calm page</span></div>
+      <div><small>Page title, 28 / 600</small><span style="font-size:28px;font-weight:600;line-height:1.3">Page title</span></div>
+      <div><small>Section heading, 20 / 600</small><span style="font-size:20px;font-weight:600">Section heading</span></div>
+      <div><small>Reading text, 16 / 400</small><span style="font-size:16px">Long text breathes with a line height of 1.5 and stays within 700 px.</span></div>
+      <div><small>Interface, 14 / 400</small><span>Rows, descriptions and fields.</span></div>
+      <div><small>Controls, 14 / 500</small><span style="font-weight:500">Buttons and labels</span></div>
+      <div><small>Caption, 0.82em / 500</small><span class="ds-caption" style="font-weight:500">Small titles and notes</span></div>
+      <div><small>Tabular numbers</small><span class="ds-numeric">1,204.50<br>9,871.25</span></div>
+      <div><small>Code, 0.875em</small><span class="ds-mono" style="font-size:.875em">const quiet = true;</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap" id="shape"><div class="part">
+  <header><h2>Shape</h2><p>Three radii do most of the work: 8 for controls, 12 for cards, 14 for large surfaces.</p></header>
+  <div>
+    <h3>Radii</h3>
+    <div class="shapes">
+      <div style="border-radius:4px">4</div><div style="border-radius:6px">6</div><div style="border-radius:8px">8</div><div style="border-radius:10px">10</div><div style="border-radius:12px">12</div><div style="border-radius:14px">14</div><div style="border-radius:24px">24</div><div style="border-radius:99px">full</div>
+    </div>
+    <h3>Spacing</h3>
+    <div class="spaces" id="spaces"></div>
+    <h3>Elevation</h3>
+    <div class="levels">
+      <div class="ds-card">Resting<small>A line and no shadow</small></div>
+      <div style="background:var(--ds-popover);box-shadow:0 0 0 1px var(--ds-border),var(--ds-shadow-menu)">Small layer<small>Suggestions</small></div>
+      <div style="background:var(--ds-popover);box-shadow:0 0 0 1px var(--ds-border),var(--ds-shadow-float)">Floating<small>Menus and modals</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap" id="icons"><div class="part">
+  <header><h2>Icons</h2><p>160 drawings with one stroke, in the color of the text. Select one to copy its SVG.</p></header>
+  <div>
+    <div class="icon-tools">
+      <label class="ds-input ds-search"><i data-i="search"></i><input id="icon-search" placeholder="Search icons" aria-label="Search icons"></label>
+      <span class="ds-dim" id="icon-status" role="status"></span>
+    </div>
+    <div id="icon-groups" style="margin-top:28px"></div>
+  </div>
+</div></section>
+
+<section class="wrap" id="components"><div class="part">
+  <header><h2>Components</h2><p>Plain HTML with <code>ds-*</code> classes. The same set exists for GTK 4.</p></header>
+  <div class="demos">
+    <div class="wide"><h3>Buttons</h3>
+      <div class="row">
+        <button class="ds-btn ds-btn--primary">Publish</button>
+        <button class="ds-btn">Preview</button>
+        <button class="ds-btn"><i data-i="download"></i>Export</button>
+        <button class="ds-btn ds-btn--flat">Cancel</button>
+        <button class="ds-btn ds-btn--link">Learn more</button>
+        <button class="ds-btn ds-btn--danger">Delete</button>
+        <button class="ds-btn" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <button class="ds-btn ds-btn--accent-toggle" aria-pressed="true" data-toggle><i data-i="bookmark"></i>Following</button>
+        <button class="ds-btn ds-busy"><i data-i="refresh"></i>Syncing</button>
+        <button class="ds-icon-btn" title="Edit"><i data-i="edit"></i></button>
+        <button class="ds-chip-btn" title="Show as grid"><i data-i="grid"></i></button>
+      </div>
+    </div>
+    <div><h3>Fields</h3><div class="stack">
+      <input class="ds-input" placeholder="Title" aria-label="Title">
+      <label class="ds-input ds-search"><i data-i="search"></i><input placeholder="Search" aria-label="Search"></label>
+      <input type="range" class="ds-range" value="60" aria-label="Level">
+    </div></div>
+    <div><h3>Choices</h3><div class="stack">
+      <div><div class="ds-segmented" data-segmented><button aria-pressed="true">Day</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div></div>
+      <label class="row"><input type="checkbox" class="ds-switch" checked> Notifications</label>
+      <label class="row"><input type="checkbox" class="ds-check" checked> Remember my choice</label>
+    </div></div>
+    <div class="wide"><h3>Large choices</h3><div class="ds-grid">
+      <button class="ds-choice" aria-pressed="true" data-choice><div><i data-i="book"></i><div style="font-size:1.15em;font-weight:600;margin-top:8px">Reading</div><div class="ds-dim">Wide margins, larger text.</div></div></button>
+      <button class="ds-choice" aria-pressed="false" data-choice><div><i data-i="edit"></i><div style="font-size:1.15em;font-weight:600;margin-top:8px">Writing</div><div class="ds-dim">Tools close at hand.</div></div></button>
+    </div></div>
+    <div><h3>List</h3>
+      <ul class="ds-list">
+        <li><i data-i="file_text"></i><div class="ds-list__title">Annual report<small>Edited today</small></div><span class="ds-pill ds-pill--ok">Published</span></li>
+        <li><i data-i="image"></i><div class="ds-list__title">Cover art<small>Edited on Monday</small></div><span class="ds-pill ds-pill--warn">In review</span></li>
+        <li><i data-i="folder"></i><div class="ds-list__title">Archive<small>24 documents</small></div><span class="ds-pill">Private</span></li>
+      </ul>
+    </div>
+    <div><h3>Status</h3><div class="stack">
+      <div class="row"><span class="ds-pill">Neutral</span><span class="ds-pill ds-pill--ok"><span class="ds-dot ds-dot--ok"></span>Success</span><span class="ds-pill ds-pill--warn">Warning</span><span class="ds-pill ds-pill--bad">Error</span><span class="ds-pill ds-pill--accent">Accent</span></div>
+      <div class="row"><span class="ds-tag">#design</span><span><span class="ds-kbd">Ctrl</span> <span class="ds-kbd">K</span></span></div>
+      <div class="ds-bar"><span style="--value:35%"></span></div>
+      <div class="ds-bar ds-bar--high"><span style="--value:78%"></span></div>
+      <div class="ds-bar ds-bar--critical"><span style="--value:94%"></span></div>
+    </div></div>
+    <div><h3>Figures</h3>
+      <div class="ds-stat">
+        <div class="ds-stat__head"><i data-i="chart"></i>Readers</div>
+        <div class="ds-stat__value">8,412</div>
+        <div class="ds-stat__sub">Last 30 days</div>
+        <svg class="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 15.5H300M0 30.5H300M0 45.5H300"/><path class="area" d="M0 46V34L50 30L100 33L150 22L200 25L250 12L300 8V46Z"/><path class="line" d="M0 34L50 30L100 33L150 22L200 25L250 12L300 8"/></svg>
+      </div>
+    </div>
+    <div><h3>Gauge</h3>
+      <div class="gauge" role="img" aria-label="Goal, 64%">
+        <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" pathLength="100" stroke-dasharray="75 100"/><circle cx="75" cy="75" r="62" pathLength="100" stroke-dasharray="48 100"/></svg>
+        <div><b class="ds-numeric">64%</b><span class="ds-caption">Goal</span></div>
+      </div>
+    </div>
+    <div class="wide"><h3>Notes and callouts</h3><div class="stack">
+      <div class="ds-note"><i data-i="info"></i><div><b>Changes are saved as you type.</b> <span class="ds-dim">The only color on the card is in its icon.</span></div></div>
+      <div class="ds-callout ds-callout--tip" style="margin:0"><div class="ds-callout__title"><i data-i="star"></i>Tip</div><div class="ds-callout__body">Callouts are quiet cards. The type sets the color of the icon.</div></div>
+      <div class="ds-callout ds-callout--warning" style="margin:0"><div class="ds-callout__title"><i data-i="warning"></i>Warning</div><div class="ds-callout__body">The line gets slightly stronger under the pointer.</div></div>
+    </div></div>
+    <div><h3>Menu and tooltip</h3><div class="row" style="align-items:start;gap:20px">
+      <div class="ds-menu still"><button><i data-i="copy"></i>Copy</button><button><i data-i="external"></i>Open in a new tab</button><hr><button><i data-i="trash"></i>Delete</button></div>
+      <div class="ds-tooltip">Copy the link</div>
+    </div></div>
+    <div><h3>Modal</h3><button class="ds-btn" id="open-modal">Open a modal</button></div>
+    <div class="wide"><h3>Table</h3><div class="ds-card" style="padding:4px 0;overflow-x:auto">
+      <table class="ds-table"><thead><tr><th>Document</th><th>Words</th><th>Updated</th></tr></thead>
+      <tbody><tr><td>Annual report</td><td>4,120</td><td>Today</td></tr><tr><td>Style guide</td><td>2,875</td><td>Yesterday</td></tr><tr><td>Release notes</td><td>640</td><td>Monday</td></tr></tbody></table>
+    </div></div>
+    <div class="wide"><h3>Code</h3>
+      <pre style="margin:0"><code><span class="ds-tok-keyword">function</span> <span class="ds-tok-function">greet</span>(name) {
+  <span class="ds-tok-keyword">return</span> <span class="ds-tok-string">`Hello, ${name}`</span>; <span class="ds-tok-comment">// quiet by default</span>
+}</code></pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap" id="motion"><div class="part">
+  <header><h2>Motion</h2><p>Each icon has one gesture and plays it once. Move the pointer over them, or tap them.</p></header>
+  <div class="gestures" id="gestures"></div>
+</div></section>
+
+<section class="wrap" id="layout"><div class="part">
+  <header><h2>Layout</h2><p>The same pieces, put together on a desktop and on a phone.</p></header>
+  <div class="screens">
+    <div class="screen"><div class="ds-app">
+      <div class="ds-sidebar">
+        <div class="ds-sidebar__title">Journal</div>
+        <div class="ds-sidebar__scroll"><ul class="ds-nav" data-nav>
+          <li><button aria-current="page"><i data-i="file_text"></i>Notes</button></li>
+          <li><button><i data-i="calendar"></i>Calendar</button></li>
+          <li><button><i data-i="star"></i>Favorites</button></li>
+          <li><button><i data-i="archive"></i>Archive</button></li>
+        </ul></div>
+      </div>
+      <div class="ds-main">
+        <div class="ds-header"><div class="ds-header__title">A walk by the river</div><button class="ds-icon-btn" title="Add to favorites"><i data-i="star"></i></button>
+          <div class="ds-winctl"><button class="min" title="Minimize"></button><button class="max" title="Maximize"></button><button class="close" title="Close"></button></div></div>
+        <div class="ds-prose">
+          <p>The path was empty and the light came in low. <a href="#layout">Three herons</a> stood on the far bank, <mark>still as posts</mark>.</p>
+          <blockquote>Slow is a pace too.</blockquote>
+          <p>Next time, bring the small camera and leave the phone at home.</p>
+          <span class="ds-tag">#walks</span>
+        </div>
+      </div>
+    </div></div>
+    <div class="screen phone">
+      <div class="ds-prose"><div class="ds-display">A walk by the river</div><p>The path was empty and the light came in low.</p><blockquote>Slow is a pace too.</blockquote></div>
+      <div class="phone__nav"><button class="ds-icon-btn" title="Home"><i data-i="home"></i></button><button class="ds-icon-btn" title="Search"><i data-i="search"></i></button><button class="ds-icon-btn" title="Calendar"><i data-i="calendar"></i></button></div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<div class="wrap"><footer><div class="row">
+  <span>GPL-3.0-only. Fluvent fonts under the SIL Open Font License 1.1.</span>
+  <span class="row"><a class="ds-link" href="../README.md">Read me</a><a class="ds-link" href="../docs/01-principles.md">Guides</a><a class="ds-link" href="../LICENSE">License</a></span>
+</div></footer></div>
+
+<div class="ds-modal-scrim" id="modal" hidden>
+  <div class="ds-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="ds-modal__body"><h2 class="ds-modal__title" id="modal-title">Publish this document?</h2><p class="ds-dim" style="margin:0">Anyone with the link will be able to read it.</p></div>
+    <div class="ds-modal__actions"><button class="ds-btn" data-close>Cancel</button><button class="ds-btn ds-btn--primary" data-close>Publish</button></div>
+  </div>
+</div>
+
+<script src="../icons/icons.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const root = document.documentElement;
+
+/* Content that repeats */
+$('#schemes').innerHTML = ['light', 'dark'].map(s => `
+  <div class="scheme scheme--${s}"><b>${s === 'light' ? 'Light' : 'Dark'}</b>
+    <div class="scheme__level" style="background:var(--ds-card)">Card
+      <div class="scheme__level" style="background:var(--ds-popover)">Popover</div></div>
+    <div class="scheme__row"><span>Text <span class="ds-dim">Dim</span> <span class="ds-faint">Faint</span></span><a class="ds-link" href="#color">Link</a></div>
+    <div class="scheme__row"><button class="ds-btn ds-btn--primary">Primary</button><button class="ds-btn">Default</button><input type="checkbox" class="ds-switch" checked aria-label="Example switch"></div>
+  </div>`).join('');
+$('#spaces').innerHTML = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64].map(n => `<div><i style="--s:${n}px"></i>${n}</div>`).join('');
+$('#gestures').innerHTML = Object.entries({ pop: 'dashboard', buzz: 'bell', beat: 'performance', hop: 'folder', flicker: 'sun', 'scroll-in': 'list', slide: 'sliders', plug: 'link', press: 'camera', stamp: 'shield_check', rewind: 'restore', turn: 'wrench', gear: 'settings', quarter: 'close' })
+  .map(([g, i]) => `<button><i data-i="${i}" data-gesture="${g}"></i><span>${g}</span></button>`).join('');
+
+/* <i data-i="name" data-gesture="pop"> becomes the icon of that name. */
+function icon(el) {
+  const box = document.createElement('template');
+  box.innerHTML = DESIGN_ICONS[el.dataset.i];
+  const svg = box.content.firstElementChild;
+  if (el.dataset.gesture) svg.dataset.gesture = el.dataset.gesture;
+  el.replaceWith(svg);
+}
+$$('i[data-i]').forEach(icon);
+
+/* Icons */
+const ICON_GROUPS = {
+  Keyboard: 'backspace enter shift shift_on caps_lock space emoji keyboard done go search send',
+  Editing: 'undo redo cut copy clipboard select_all cursor_left cursor_right trash clear_all',
+  Navigation: 'back chevron expand close close_small more settings history check',
+  Calculator: 'basic scientific swap zoom_in zoom_out graph_reset unit_degrees unit_radians unit_gradians',
+  Device: 'smartphone devices monitor mirror battery battery_low battery_charging cpu memory storage thermometer performance stability vibrate',
+  Connectivity: 'wifi bluetooth usb link network globe airplane location',
+  'Files and data': 'folder folder_open file file_text image package archive database chart log terminal bookmark tag calendar book',
+  Actions: 'home dashboard grid list panel_left refresh restore save download upload external edit eraser wrench sliders filter sort arrow_up arrow_down chevron_down chevron_up fullscreen star star_on palette power logout',
+  'Security and status': 'shield shield_check lock unlock key eye eye_off info help success error warning update bug bell clock alarm',
+  Media: 'play pause stop record skip_next skip_previous camera video microphone volume volume_low volume_off call call_end sun moon',
+  Mathematics: 'plane function sine system derivative integral area roots asymptote trace unit_circle angle vector polar infinity sum root exponent fraction pi matrix axes_3d cube'
+};
+$('#icon-groups').innerHTML = Object.entries(ICON_GROUPS).map(([group, names]) =>
+  `<div data-group><h3>${group}</h3><div class="icons">${names.split(' ').map(n => `<button data-name="${n}" title="Copy ${n}">${DESIGN_ICONS[n]}<span>${n}</span></button>`).join('')}</div></div>`).join('');
+$('#icon-search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase().replace(/[\s-]+/g, '_');
+  let found = 0;
+  $$('[data-group]').forEach(g => {
+    const inGroup = g.querySelector('h3').textContent.toLowerCase().includes(q);
+    let shown = 0;
+    g.querySelectorAll('button').forEach(b => { b.hidden = !(inGroup || b.dataset.name.includes(q)); if (!b.hidden) shown++; });
+    g.hidden = !shown;
+    found += shown;
+  });
+  $('#icon-status').textContent = q ? (found ? `${found} found` : 'No icon has that name') : '';
+});
+$('#icon-groups').addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  try {
+    await navigator.clipboard.writeText(DESIGN_ICONS[b.dataset.name]);
+    $('#icon-status').textContent = `${b.dataset.name} copied`;
+  } catch {
+    $('#icon-status').textContent = `Copy it from icons/svg/${b.dataset.name}.svg`;
+  }
+});
+
+/* Swatches read the live token, so they always match the theme and accent. */
+function paintSwatches() {
+  $$('[data-swatches]').forEach(box => {
+    box.innerHTML = box.dataset.swatches.split(' ').map(n => `<div class="swatch"><div class="swatch__chip" style="background:var(--ds-${n})"></div><b>${n}</b><span></span></div>`).join('');
+    box.querySelectorAll('.swatch').forEach(s => { s.lastChild.textContent = label(getComputedStyle(s.firstChild).backgroundColor); });
+  });
+}
+const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+function label(color) {
+  canvas.clearRect(0, 0, 1, 1);
+  canvas.fillStyle = color;
+  canvas.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data;
+  if (a === 255) return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  const pct = `${Math.round(a / 2.55)}%`;
+  return r + g + b === 0 ? `black ${pct}` : Math.min(r, g, b) > 250 ? `white ${pct}` : `accent ${pct}`;
+}
+
+/* Theme */
+const system = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+function sync() {
+  $('#theme').innerHTML = DESIGN_ICONS[isDark() ? 'sun' : 'moon'];
+  paintSwatches();
+}
+$('#theme').addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; sync(); });
+system.addEventListener('change', sync);
+sync();
+
+/* Accent */
+Object.entries({ Terracotta: '#ba5b3c', Orange: '#e66100', Blue: '#3584e4', Green: '#2ec27e', Purple: '#9141ac', Pink: '#d56199', Red: '#e01b24', Teal: '#2190a4', Graphite: '#6f8396' }).forEach(([name, hex], i) => {
+  const b = document.createElement('button');
+  b.title = name;
+  b.style.setProperty('--c', hex);
+  b.setAttribute('aria-pressed', i === 0);
+  b.addEventListener('click', () => {
+    root.style.setProperty('--ds-accent', hex);
+    $$('#accents button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    paintSwatches();
+  });
+  $('#accents').append(b);
+});
+
+/* Controls */
+$$('[data-segmented]').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+$$('[data-toggle]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+$$('[data-choice]').forEach(b => b.addEventListener('click', () => $$('[data-choice]').forEach(x => x.setAttribute('aria-pressed', x === b))));
+$$('[data-nav] button').forEach(b => b.addEventListener('click', () => {
+  $$('[data-nav] button').forEach(x => x.removeAttribute('aria-current'));
+  b.setAttribute('aria-current', 'page');
+}));
+
+/* Modal: focus goes in, stays in and comes back */
+const modal = $('#modal'), actions = modal.querySelectorAll('button');
+const close = () => { modal.hidden = true; $('#open-modal').focus(); };
+$('#open-modal').addEventListener('click', () => { modal.hidden = false; actions[1].focus(); });
+modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) close(); });
+modal.addEventListener('keydown', e => {
+  if (e.key === 'Escape') close();
+  if (e.key === 'Tab') { e.preventDefault(); actions[document.activeElement === actions[0] ? 1 : 0].focus(); }
+});
+
+/* Without a pointer to hover with, a tap plays the gesture */
+if (matchMedia('(hover: none)').matches) $('#gestures').addEventListener('click', e => {
+  const svg = e.target.closest('button')?.querySelector('svg');
+  if (!svg) return;
+  const turn = { gear: '60deg', quarter: '90deg' }[svg.dataset.gesture];
+  if (turn) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) svg.animate({ rotate: ['0deg', turn, turn, '0deg'] }, { duration: 1000, easing: 'ease-out' });
+    return;
+  }
+  svg.style.animation = 'none';
+  svg.getBoundingClientRect();
+  svg.style.animation = `ds-${svg.dataset.gesture} 500ms ease-out`;
+});
+
+/* The section being read */
+const links = [...$$('.top nav a')];
+let current;
+function mark() {
+  const now = links.filter(a => $(a.getAttribute('href')).getBoundingClientRect().top < 160).pop();
+  const end = innerHeight + scrollY >= root.scrollHeight - 2 && scrollY > 0 ? links.at(-1) : now;
+  if (end === current) return;
+  current = end;
+  const nav = $('.top nav');
+  nav.scrollLeft = end ? end.offsetLeft - nav.offsetLeft - (nav.clientWidth - end.offsetWidth) / 2 : 0;
+  links.forEach(a => a === end ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

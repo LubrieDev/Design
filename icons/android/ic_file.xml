@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/file.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15.5,3.5H9.5Q7.5,3.5 7.5,5.5V18.5Q7.5,20.5 9.5,20.5H18.5Q20.5,20.5 20.5,18.5V8.5Z M15.5,3.5V7Q15.5,8.5 17,8.5H20.5" />
+</vector>

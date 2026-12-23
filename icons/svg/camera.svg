@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Camera</title>
+  <path d="M5,17.5V9Q5,7 7,7H9.5L11.2,4.5H16.8L18.5,7H21Q23,7 23,9V17.5Q23,19.5 21,19.5H7Q5,19.5 5,17.5Z"/>
+  <path d="M10.7,13A3.3,3.3 0 1,0 17.3,13A3.3,3.3 0 1,0 10.7,13Z"/>
+</svg>

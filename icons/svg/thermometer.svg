@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Temperature</title>
+  <path d="M11.5,12.9V5.5A2.5,2.5 0 0,1 16.5,5.5V12.9A4.2,4.2 0 1,1 11.5,12.9Z"/>
+  <path d="M14,9V16.3"/>
+</svg>

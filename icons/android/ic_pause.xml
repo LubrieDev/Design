@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/pause.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.2,4.5H11Q12,4.5 12,5.5V18.5Q12,19.5 11,19.5H9.2Q8.2,19.5 8.2,18.5V5.5Q8.2,4.5 9.2,4.5Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M17,4.5H18.8Q19.8,4.5 19.8,5.5V18.5Q19.8,19.5 18.8,19.5H17Q16,19.5 16,18.5V5.5Q16,4.5 17,4.5Z" />
+</vector>

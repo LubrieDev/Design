@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/call_end.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.6,13.2C9.6,8 18.4,8 23.4,13.2Q24.1,14 23.6,15L22.7,16.6Q22.2,17.4 21.3,17.1L18.6,16.2Q17.8,15.9 17.8,15V12.9C15.4,12.1 12.6,12.1 10.2,12.9V15Q10.2,15.9 9.4,16.2L6.7,17.1Q5.8,17.4 5.3,16.6L4.4,15Q3.9,14 4.6,13.2Z" />
+</vector>

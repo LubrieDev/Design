@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Memory</title>
+  <path d="M5.8,6.5H22.2Q24,6.5 24,8.3V14.2Q24,16 22.2,16H5.8Q4,16 4,14.2V8.3Q4,6.5 5.8,6.5Z"/>
+  <path d="M7.5,16V19 M11.8,16V19 M16.2,16V19 M20.5,16V19"/>
+  <path d="M9,10V12.5 M14,10V12.5 M19,10V12.5"/>
+</svg>
