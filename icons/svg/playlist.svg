@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Playlist</title>
+  <path d="M5,5.5H20 M5,10.5H14.5 M5,15.5H11.5"/>
+  <path d="M13.9,17.6A2.4,2.4 0 1,0 18.7,17.6A2.4,2.4 0 1,0 13.9,17.6Z"/>
+  <path d="M18.7,17.6V10L22.8,11.6"/>
+</svg>

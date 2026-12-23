@@ -2,7 +2,7 @@
 
 A design system for quiet interfaces: neutral grays, hairlines, soft radii, light type and almost no color. A single accent, terracotta `#ba5b3c`, marks what is interactive and active.
 
-It comes as ready-to-use CSS for the web and for GTK 4 + libadwaita, a family of 160 icons, the Fluvent typefaces and the documentation behind every value. Light and dark are equals.
+It comes as ready-to-use CSS for the web and for GTK 4 + libadwaita, a family of 260 icons, the Fluvent typefaces and the documentation behind every value. Light and dark are equals.
 
 ## See it
 
@@ -40,7 +40,7 @@ Radii **8 / 12 / 14** · controls **32** · header **48** · sidebar **240–300
 | [tokens/tokens.json](tokens/tokens.json) | The source of every value |
 | [tokens/web/design.css](tokens/web/design.css) | Tokens and `ds-*` components for the web |
 | [tokens/gtk/](tokens/gtk) | Dark and light palettes and components for GTK 4 + libadwaita |
-| [icons/](icons) | 160 icons as SVG and Android vector drawables, plus window control glyphs |
+| [icons/](icons) | 260 icons as SVG and Android vector drawables, plus window control glyphs |
 | [fonts/](fonts) | Fluvent Sans Serif and Fluvent Serif, variable, as WOFF2 and TTF |
 | [specimen/](specimen/index.html) | The whole system on one page: principles, color, type, shape, icons, components, motion and layout. |
 

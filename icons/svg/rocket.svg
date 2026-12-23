@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Launch</title>
+  <path d="M14,3.2Q18.8,7 18.8,12.5L17,16.5H11L9.2,12.5Q9.2,7 14,3.2Z"/>
+  <path d="M12.2,10A1.8,1.8 0 1,0 15.8,10A1.8,1.8 0 1,0 12.2,10Z"/>
+  <path d="M9.3,12.3L6,15.5V18.8L10.8,16.2 M18.7,12.3L22,15.5V18.8L17.2,16.2 M14,19V21"/>
+</svg>

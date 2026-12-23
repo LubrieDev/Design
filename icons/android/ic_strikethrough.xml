@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/strikethrough.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18.8,7.2Q17.6,4.4 14,4.4Q9.4,4.4 9.4,8Q9.4,9.6 10.6,10.6 M6.5,12.2H21.5 M18,14.6Q18.9,15.3 18.9,16.4Q18.9,19.6 14,19.6Q9.9,19.6 8.9,16.4" />
+</vector>

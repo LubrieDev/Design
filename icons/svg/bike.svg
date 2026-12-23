@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Bike</title>
+  <path d="M4.1,15.8A3.9,3.9 0 1,0 11.9,15.8A3.9,3.9 0 1,0 4.1,15.8Z"/>
+  <path d="M16.1,15.8A3.9,3.9 0 1,0 23.9,15.8A3.9,3.9 0 1,0 16.1,15.8Z"/>
+  <path d="M8,15.8L11.2,9.5H17.7L13.6,15.8H8 M13.6,15.8L10.5,7 M9.2,7H12 M20,15.8L17,6.5H19.5"/>
+</svg>

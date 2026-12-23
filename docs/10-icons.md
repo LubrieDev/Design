@@ -1,6 +1,6 @@
 # 10 · Icons
 
-A family of **160 icons** drawn for this system. See them in the [specimen](../specimen/index.html#icons).
+A family of **260 icons** drawn for this system. See them in the [specimen](../specimen/index.html#icons).
 
 ## Files
 
@@ -27,12 +27,17 @@ A family of **160 icons** drawn for this system. See them in the [specimen](../s
 | Editing | `undo` · `redo` · `cut` · `copy` · `clipboard` · `select_all` · `cursor_left` · `cursor_right` · `trash` · `clear_all` |
 | Navigation | `back` · `chevron` · `expand` · `close` · `close_small` · `more` · `settings` · `history` · `check` |
 | Calculator | `basic` · `scientific` · `swap` · `zoom_in` · `zoom_out` · `graph_reset` · `unit_degrees` · `unit_radians` · `unit_gradians` |
-| Device | `smartphone` · `devices` · `monitor` · `mirror` · `battery` · `battery_low` · `battery_charging` · `cpu` · `memory` · `storage` · `thermometer` · `performance` · `stability` · `vibrate` |
-| Connectivity | `wifi` · `bluetooth` · `usb` · `link` · `network` · `globe` · `airplane` · `location` |
-| Files and data | `folder` · `folder_open` · `file` · `file_text` · `image` · `package` · `archive` · `database` · `chart` · `log` · `terminal` · `bookmark` · `tag` · `calendar` · `book` |
+| Device | `smartphone` · `devices` · `monitor` · `mirror` · `battery` · `battery_low` · `battery_charging` · `cpu` · `memory` · `storage` · `thermometer` · `performance` · `stability` · `vibrate` · `laptop` · `mouse` · `server` · `watch` |
+| Connectivity | `wifi` · `bluetooth` · `usb` · `link` · `network` · `globe` · `airplane` · `location` · `wifi_off` |
+| Files and data | `folder` · `folder_open` · `file` · `file_text` · `image` · `package` · `archive` · `database` · `chart` · `log` · `terminal` · `bookmark` · `tag` · `calendar` · `book` · `file_add` · `folder_add` · `attachment` · `print` · `qr_code` · `cloud_upload` · `cloud_download` · `branch` · `merge` · `commit` |
 | Actions | `home` · `dashboard` · `grid` · `list` · `panel_left` · `refresh` · `restore` · `save` · `download` · `upload` · `external` · `edit` · `eraser` · `wrench` · `sliders` · `filter` · `sort` · `arrow_up` · `arrow_down` · `chevron_down` · `chevron_up` · `fullscreen` · `star` · `star_on` · `palette` · `power` · `logout` |
-| Security and status | `shield` · `shield_check` · `lock` · `unlock` · `key` · `eye` · `eye_off` · `info` · `help` · `success` · `error` · `warning` · `update` · `bug` · `bell` · `clock` · `alarm` |
-| Media | `play` · `pause` · `stop` · `record` · `skip_next` · `skip_previous` · `camera` · `video` · `microphone` · `volume` · `volume_low` · `volume_off` · `call` · `call_end` · `sun` · `moon` |
+| Security and status | `shield` · `shield_check` · `lock` · `unlock` · `key` · `eye` · `eye_off` · `info` · `help` · `success` · `error` · `warning` · `update` · `bug` · `bell` · `clock` · `alarm` · `timer` · `hourglass` · `bell_off` |
+| Media | `play` · `pause` · `stop` · `record` · `skip_next` · `skip_previous` · `camera` · `video` · `microphone` · `volume` · `volume_low` · `volume_off` · `call` · `call_end` · `sun` · `moon` · `headphones` · `music` · `shuffle` · `repeat` · `playlist` · `tv` · `subtitles` · `cast` · `crop` · `microphone_off` |
+| People and messages | `user` · `users` · `user_add` · `user_check` · `contact` · `chat` · `chat_text` · `mail` · `mail_open` · `inbox` · `at` · `share` · `reply` · `forward` · `heart` · `heart_on` · `thumb_up` · `thumb_down` |
+| Text | `text` · `heading` · `bold` · `italic` · `underline` · `strikethrough` · `align_left` · `align_center` · `align_right` · `align_justify` · `quote` · `code` · `checklist` · `list_numbered` · `table` |
+| Weather and nature | `cloud` · `partly_cloudy` · `rain` · `snow` · `storm` · `wind` · `snowflake` · `drop` · `flame` · `leaf` · `umbrella` · `bolt` |
+| Shopping and work | `cart` · `bag` · `store` · `credit_card` · `wallet` · `receipt` · `percent` · `gift` · `briefcase` · `graduation` · `target` · `trophy` · `flag` · `pin` · `puzzle` · `lightbulb` · `sparkles` · `rocket` |
+| Places and leisure | `map` · `compass` · `building` · `car` · `bus` · `train` · `bike` · `coffee` · `gamepad` |
 | Mathematics | `plane` · `function` · `sine` · `system` · `derivative` · `integral` · `area` · `roots` · `asymptote` · `trace` · `unit_circle` · `angle` · `vector` · `polar` · `infinity` · `sum` · `root` · `exponent` · `fraction` · `pi` · `matrix` · `axes_3d` · `cube` |
 
 A few that need a word:
@@ -45,7 +50,10 @@ A few that need a word:
 | `close` · `close_small` | Close a dialog · cancel inside a bar |
 | `mirror` | Show the screen of another device |
 | `performance` · `stability` | Live performance · crashes |
-| `external` | Open outside the app |
+| `external` · `share` | Open outside the app · send to another app or person |
+| `heart` · `star` | Like · add to favorites |
+| `pin` · `location` | Keep at the top · a place on the map |
+| `forward` · `go` | Forward a message · confirm on the keyboard |
 | `roots` · `asymptote` · `trace` | Key points · asymptotes · follow a curve |
 
 To add something use `zoom_in`, and to paste use `clipboard`.

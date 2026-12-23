@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Print</title>
+  <path d="M9,8.5V4H19V8.5"/>
+  <path d="M9,16.5H7.2Q5,16.5 5,14.3V10.7Q5,8.5 7.2,8.5H20.8Q23,8.5 23,10.7V14.3Q23,16.5 20.8,16.5H19"/>
+  <path d="M9,13.5H19V20.3H9Z"/>
+</svg>

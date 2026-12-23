@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Branch</title>
+  <path d="M6.6,6A2.4,2.4 0 1,0 11.4,6A2.4,2.4 0 1,0 6.6,6Z"/>
+  <path d="M6.6,18A2.4,2.4 0 1,0 11.4,18A2.4,2.4 0 1,0 6.6,18Z"/>
+  <path d="M17.1,7.5A2.4,2.4 0 1,0 21.9,7.5A2.4,2.4 0 1,0 17.1,7.5Z"/>
+  <path d="M9,8.4V15.6 M19.5,9.9Q19.5,13 16,13H12Q9,13 9,15.6"/>
+</svg>
