@@ -57,6 +57,10 @@
 @define-color ui_term_header rgba(0,0,0,0.04);
 @define-color ui_term_fg rgba(0,0,0,0.78);
 
+/* Brand pair: the same in both schemes */
+@define-color ui_taupe #72645f;
+@define-color ui_ink #1c1c1f;
+
 /* Accent (terracotta). accent_color = mix(accent, black, 12%) in light. */
 @define-color accent_bg_color #ba5b3c;
 @define-color accent_fg_color #ffffff;

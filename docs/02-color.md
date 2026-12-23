@@ -81,6 +81,18 @@ The web stylesheet mixes 12% black for every accent and keeps white text on it. 
 
 **Where the accent goes, a closed list:** links · focus · switch that is on · checked box · slider · usage bar and gauge · chart line · tag · accent pill · active favorite star · icon of the chosen option · icon of a note · accent toggle that is on.
 
+## Brand pair
+
+Two fixed colors, **the same in light and dark**, for what represents a product: covers, app icons, splash screens and illustration.
+
+| Name | Web token | GTK | Hex | White text on it |
+|---|---|---|---|---|
+| taupe | `--ds-taupe` | `ui_taupe` | `#72645f` | 5.6:1 |
+| ink | `--ds-ink` | `ui_ink` | `#1c1c1f` | 17.0:1 |
+
+- Both carry white text. Taupe over ink reaches only 2.9:1: use it for shapes, not for text.
+- They do not replace the surfaces, which stay pure gray, or the accent, which is still the only color that marks a state.
+
 ## Semantic colors
 
 These come from the GNOME palette.
