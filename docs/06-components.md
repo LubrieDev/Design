@@ -55,7 +55,7 @@ Height 32, radius **8**, `field` and no line at rest. **Focus** adds an inner li
 
 - **Switch**, `.ds-switch`: `40 × 22`; on = solid accent. The white knob of 16 travels 18 px.
 - **Checkbox**, `.ds-check`: `16 × 16`, radius 4, strong line; checked = accent with a white check.
-- **Slider**, `.ds-range`: takes the accent.
+- **Slider**, `.ds-range`: 4 px track, filled with the accent up to a white 16 px thumb. It needs no script.
 
 ## Sidebar
 

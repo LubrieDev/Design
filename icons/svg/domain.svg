@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Domain</title>
+  <path d="M7.5,5H4.5V19H7.5 M20.5,5H23.5V19H20.5"/>
+  <path d="M10,12H15.6"/>
+  <path d="M15.6,12A2.1,2.1 0 1,0 19.8,12A2.1,2.1 0 1,0 15.6,12Z"/>
+  <path fill="currentColor" d="M8.9,12A1.1,1.1 0 1,0 11.1,12A1.1,1.1 0 1,0 8.9,12Z"/>
+</svg>

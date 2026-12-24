@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/slope_field.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5,5.5L9,5.5 M12.42,6.73L15.58,4.27 M20.06,7.27L21.94,3.73 M5.42,10.77L8.58,13.23 M12,12L16,12 M19.42,13.23L22.58,10.77 M6.06,16.73L7.94,20.27 M12.42,17.27L15.58,19.73 M19,18.5L23,18.5" />
+</vector>

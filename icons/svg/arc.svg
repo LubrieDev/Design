@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Arc</title>
+  <path d="M22.02,9.85A8.3,8.3 0 0,0 6.81,7.85"/>
+  <path d="M5.73,11.3A8.3,8.3 0 0,0 5.81,13.32 M6.62,15.8A8.3,8.3 0 0,0 7.76,17.48 M9.78,19.15A8.3,8.3 0 0,0 11.63,19.96 M14.23,20.3A8.3,8.3 0 0,0 16.23,20 M18.61,18.9A8.3,8.3 0 0,0 20.14,17.58 M21.57,15.39A8.3,8.3 0 0,0 22.17,13.46"/>
+  <path fill="currentColor" d="M20.92,9.85A1.1,1.1 0 1,0 23.12,9.85A1.1,1.1 0 1,0 20.92,9.85Z M5.71,7.85A1.1,1.1 0 1,0 7.91,7.85A1.1,1.1 0 1,0 5.71,7.85Z"/>
+</svg>

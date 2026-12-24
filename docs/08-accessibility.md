@@ -8,7 +8,7 @@
 
 ## Reduced motion
 
-- **Web:** `prefers-reduced-motion: reduce` cuts every duration to `0.01ms` and a single iteration. Gestures are only defined when motion is welcome and the device can hover.
+- **Web:** `prefers-reduced-motion: reduce` cuts every duration to `0.01ms` and a single iteration. Gestures are only defined when motion is welcome and the device can hover. Entrances are only defined when motion is welcome, so nothing stays hidden waiting for one.
 - **GTK:** `gtk-enable-animations` turns off CSS animations.
 
 ## Contrast

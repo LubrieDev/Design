@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/latex.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9,3.5Q6.5,3.5 6.5,6V9.5Q6.5,12 4,12Q6.5,12 6.5,14.5V18Q6.5,20.5 9,20.5 M19,3.5Q21.5,3.5 21.5,6V9.5Q21.5,12 24,12Q21.5,12 21.5,14.5V18Q21.5,20.5 19,20.5" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M11.8,6.5L16.2,17.5" />
+</vector>

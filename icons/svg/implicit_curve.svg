@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Implicit curve</title>
+  <path d="M10.5,3.5V20.5 M4.5,14.5H23.5"/>
+  <path d="M6.8,15C5.5,10 11,4.8 17,4.8C22,4.8 23.6,9 21,13C18.4,17 14,19.2 10.5,19.2C8.3,19.2 7.3,17.2 6.8,15Z"/>
+</svg>

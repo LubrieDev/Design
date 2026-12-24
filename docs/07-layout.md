@@ -2,6 +2,8 @@
 
 ## App
 
+For an app with several sections. With a single one, leave the sidebar out and keep the content and its measures.
+
 ```
 ┌──────────────┬──────────────────────────────────────────────────┐
 │     Name     │ Page title                     ◌ ⋮     (–)(▢)(×) │ ← header 48, no border

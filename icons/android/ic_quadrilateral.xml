@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/quadrilateral.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5.8,16.3L9.5,5.3L22,7.3L18.8,19Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.8,16.3A1,1 0 1,0 6.8,16.3A1,1 0 1,0 4.8,16.3Z M8.5,5.3A1,1 0 1,0 10.5,5.3A1,1 0 1,0 8.5,5.3Z M21,7.3A1,1 0 1,0 23,7.3A1,1 0 1,0 21,7.3Z M17.8,19A1,1 0 1,0 19.8,19A1,1 0 1,0 17.8,19Z" />
+</vector>

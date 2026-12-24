@@ -6,35 +6,45 @@ Pick your platform, copy what it says and go through the [review list](#review-l
 
 Works with plain HTML, React, Vue, Svelte, Electron or Tauri. It needs Chromium 123, Firefox 120 or Safari 17.5, because of `light-dark()`.
 
-1. Copy `tokens/web/design.css` and `fonts/`, keeping their relative paths, or edit the two `@font-face` URLs. Load the stylesheet **before** your own.
+1. Copy `tokens/web/design.css` and `fonts/`, keeping their relative paths, or edit the three `@font-face` URLs. Load the stylesheet **before** your own.
 2. Build with the `ds-*` classes, or use the `--ds-*` variables in your components.
 3. **Theme:** it follows the system. To force one, use `<html data-theme="dark">` or `"light"`. If JavaScript decides, do it in the `<head>`, before the first paint, or every control will fade from the other theme.
 4. **Accent:** `document.documentElement.style.setProperty('--ds-accent', '#3584e4')`. Text, tints and focus follow.
 
-A minimal shell:
+The content decides the structure. A page, a document or a small tool needs no shell:
+
+```html
+<main class="ds-page"><div class="ds-page__inner">
+  <h1 class="ds-display">Notes</h1>
+  <h2 class="ds-group-title">Recent</h2>
+  <ul class="ds-list">
+    <li><div class="ds-list__title">Annual report<small>Edited today</small></div></li>
+    <li><div class="ds-list__title">Cover art<small>Edited on Monday</small></div></li>
+  </ul>
+</div></main>
+```
+
+An app with several sections can add a sidebar and a header around the same content:
 
 ```html
 <div class="ds-app">
   <aside class="ds-sidebar">
     <div class="ds-sidebar__title">App</div>
-    <div class="ds-context">
-      <div class="ds-context__title">Active object</div>
-      <div class="ds-context__sub">detail</div>
-    </div>
     <div class="ds-sidebar__scroll">
-      <div class="ds-section">Section</div>
-      <ul class="ds-nav"><li><a href="#" aria-current="page">Overview</a></li></ul>
+      <ul class="ds-nav">
+        <li><a href="#" aria-current="page">Notes</a></li>
+        <li><a href="#">Archive</a></li>
+      </ul>
     </div>
   </aside>
   <main class="ds-main">
-    <header class="ds-header"><h1 class="ds-header__title">Overview</h1></header>
-    <div class="ds-page"><div class="ds-page__inner">
-      <div class="ds-hero">…</div>
-      <div class="ds-grid"><div class="ds-stat">…</div></div>
-    </div></div>
+    <header class="ds-header"><h1 class="ds-header__title">Notes</h1></header>
+    <div class="ds-page"><div class="ds-page__inner">…</div></div>
   </main>
 </div>
 ```
+
+The context card, the hero, the stat cards and the gauge are optional pieces, not part of the shell: see [Components](06-components.md).
 
 The [specimen](../specimen/index.html) shows every piece working: take the gauge, the sparkline, the menu and the modal from there. For icons, see [Icons](10-icons.md).
 
@@ -42,7 +52,7 @@ The [specimen](../specimen/index.html) shows every piece working: take the gauge
 
 ## GTK 4 + libadwaita
 
-1. **Font:** install or bundle `FluventSansSerif-Variable.ttf`.
+1. **Font:** install or bundle `FluventSansSerif-Variable.ttf`, and `FluventMono-Variable.ttf` if the app shows code or logs.
 2. **Palette:** load `palette-dark.css` or `palette-light.css`, depending on `AdwStyleManager:dark`, with priority `STYLE_PROVIDER_PRIORITY_APPLICATION + 1`. Load the other one when the property changes.
 3. **Components:** load [components.css](../tokens/gtk/components.css) with priority `STYLE_PROVIDER_PRIORITY_APPLICATION`.
 4. **Window controls:** add the four SVG files of [icons/window/](../icons/window) to your icon resources, under `scalable/actions/`.
@@ -106,10 +116,13 @@ Map by **role**, not by name:
 - [ ] Sentence case.
 
 **Structure**
-- [ ] Sidebar of 240–300 with the context card at the top and Preferences at the bottom.
+- [ ] The content decides the structure. No sidebar, hero or gauge without a reason.
+- [ ] If there is a sidebar, it is 240–300 wide, with Preferences at the bottom.
+- [ ] A context card only when the app works on one object at a time.
 - [ ] Content up to 1000 wide, with a grid gap of 12.
 
 **Motion and access**
 - [ ] 150 ms transitions, one gesture per icon, nothing moving on its own.
+- [ ] Entrances only where something arrives, once, and never in the way of an answer to a click.
 - [ ] Reduced motion respected and focus visible.
 - [ ] Checked in **light and dark**.

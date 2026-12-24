@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Riemann sum</title>
+  <path d="M5,16.5V20.5H23V8.5H17V20.5 M5,16.5H11V20.5 M11,16.5V12.8H17"/>
+  <path d="M5,16.5Q14,12 22.5,3.5"/>
+</svg>

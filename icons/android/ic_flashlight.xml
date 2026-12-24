@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from icons/svg/flashlight.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M13.15,7.09L18.81,12.75L17.47,14.09L14.14,15.29L8.42,21.02Q7.36,22.08 6.29,21.02L4.88,19.61Q3.82,18.54 4.88,17.48L10.61,11.76L11.81,8.43Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18.17,7.73L19.8,6.1 M15.35,5.18L15.77,3.06 M20.72,10.55L22.84,10.13" />
+</vector>

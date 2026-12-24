@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Segment</title>
+  <path d="M6.5,18L21.5,6"/>
+  <path fill="currentColor" d="M5.4,18A1.1,1.1 0 1,0 7.6,18A1.1,1.1 0 1,0 5.4,18Z M20.4,6A1.1,1.1 0 1,0 22.6,6A1.1,1.1 0 1,0 20.4,6Z"/>
+</svg>

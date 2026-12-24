@@ -12,7 +12,7 @@ A **quiet** interface: content leads and the chrome steps back. Everything else 
 6. **Light weights.** 400 for text, 500 for controls and labels, 600 for titles. **Never 700 or more.**
 7. **Three levels of text, no more:** primary, dim and faint. Hierarchy comes from opacity, size and weight, not from color.
 8. **States are layers of opacity**, not new colors. They work on any surface.
-9. **Motion responds, it does not decorate.** An icon moves once, when something happens. Nothing moves on its own except work in progress. Reduced motion turns it all off.
+9. **Motion responds, it does not decorate.** An icon moves once, when something happens; a page or a view enters once, when it arrives. Nothing moves on its own except work in progress. Reduced motion turns it all off.
 10. **Headers melt into the surface.** No bottom border and no shadow: the header shares the color of the content under it.
 11. **Context has one place.** When an app works on one object at a time (a project, an account), a quiet card where the sidebar begins says which.
 12. **Light and dark share one structure.** Same measures, same rules, different values. No screen is designed for a single theme.

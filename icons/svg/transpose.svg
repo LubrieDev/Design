@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Transpose</title>
+  <path d="M5.7,9.5H8.1Q9.3,9.5 9.3,10.7V19.3Q9.3,20.5 8.1,20.5H5.7Q4.5,20.5 4.5,19.3V10.7Q4.5,9.5 5.7,9.5Z"/>
+  <path d="M12.9,3.5H22.3Q23.5,3.5 23.5,4.7V7.1Q23.5,8.3 22.3,8.3H12.9Q11.7,8.3 11.7,7.1V4.7Q11.7,3.5 12.9,3.5Z"/>
+  <path d="M21,12V15.3Q21,17.5 18.8,17.5H13.5 M16.3,14.7L13.5,17.5L16.3,20.3"/>
+</svg>

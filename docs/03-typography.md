@@ -6,9 +6,9 @@
 |---|---|---|
 | Interface and text | `"Fluvent Sans Serif", system-ui, sans-serif` | Everything, by default |
 | Display | `"Fluvent Serif", Georgia, serif` | Only a large, calm title: 28 px, weight 500, `letter-spacing: -0.01em` (`.ds-display`) |
-| Monospace | `"JetBrains Mono", "Fira Code", ui-monospace, monospace` | Code, console, `kbd`. Not bundled: used if installed |
+| Monospace | `"Fluvent Mono", ui-monospace, monospace` | Code, console, `kbd`. Every character has the same width, the zero has a dot and there are no ligatures |
 
-[fonts/](../fonts) holds both Fluvent families as variable fonts, with a weight axis from 400 to 700. The web stylesheet loads the WOFF2 files. For desktop apps, install the TTF files: the static Fluvent fonts have no 600, so use the variable ones.
+[fonts/](../fonts) holds the three Fluvent families as variable fonts, with a weight axis from 400 to 700. The web stylesheet loads the WOFF2 files. For desktop apps, install the TTF files: the static Fluvent fonts have no 600, so use the variable ones.
 
 ## Weights
 

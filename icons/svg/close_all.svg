@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Close all</title>
+  <path d="M6.5,8H16.8Q18.8,8 18.8,10V18.5Q18.8,20.5 16.8,20.5H6.5Q4.5,20.5 4.5,18.5V10Q4.5,8 6.5,8Z"/>
+  <path d="M9,3.8H21.3Q23.3,3.8 23.3,5.8V15.5"/>
+  <path d="M9,11.6L14.3,16.9 M14.3,11.6L9,16.9"/>
+</svg>

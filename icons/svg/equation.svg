@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Equation</title>
+  <path d="M4,8.5L9,15.5 M9,8.5L4,15.5"/>
+  <path d="M11.8,10H16 M11.8,14H16"/>
+  <path d="M20,9.2H23Q24.2,9.2 24.2,10.4V13.6Q24.2,14.8 23,14.8H20Q18.8,14.8 18.8,13.6V10.4Q18.8,9.2 20,9.2Z"/>
+</svg>

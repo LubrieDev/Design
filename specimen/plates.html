@@ -1,0 +1,456 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     The pictures of the README. render.py records one plate at a time: ?plate=color&theme=dark
+     Without ?plate they all show, one under another, and each plays once when it comes into view.
+     Values, icons and counts are read live. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: plates</title>
+<script>
+const params = new URLSearchParams(location.search);
+if (params.has('theme')) document.documentElement.dataset.theme = params.get('theme');
+if (params.has('scale')) document.documentElement.style.setProperty('--scale', params.get('scale'));
+</script>
+<link rel="stylesheet" href="../tokens/web/design.css">
+<style>
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Everything is seen from close by: few pieces, very large. */
+  .plate { zoom: var(--scale, 1); position: relative; box-sizing: border-box; width: 1280px; padding: 80px; overflow: hidden; background: var(--ds-window); }
+  .plate + .plate { border-top: 1px solid var(--ds-border); }
+  .plate h1 { margin: 0 0 0 -4px; font-size: 144px; font-weight: 500; line-height: 1; }
+  .plate[data-plate="cover"] h1 { font-size: 172px; }
+  .lead { margin: 24px 0 0; color: var(--ds-text-dim); font-size: 32px; line-height: 1.35; }
+  .lead + .near { margin-top: 32px; }
+  .side { display: flex; align-items: center; justify-content: space-between; }
+  .near { zoom: 1.75; }
+  .plate h3 { margin: 32px 0 14px; font-size: 14px; }
+  .plate h3:first-child { margin-top: 0; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 110px); gap: 14px; }
+  .tiles.eight { grid-template-columns: repeat(8, 1fr); }
+  .tiles div { display: grid; place-items: center; aspect-ratio: 1; border-radius: 22px; background: var(--ds-card); box-shadow: 0 0 0 1.5px var(--ds-border); }
+  .tiles .on { background: var(--ds-accent); box-shadow: none; color: var(--ds-on-accent); }
+  .tiles .ds-icon { --ds-icon-size: 54px; margin: 0; }
+  .tiles.eight .ds-icon { --ds-icon-size: 64px; }
+
+  .hue { box-sizing: border-box; display: flex; flex-direction: column; justify-content: end; width: 546px; height: 264px; padding: 28px 32px; border-radius: 28px; background: var(--ds-accent); color: var(--ds-on-accent); font-size: 26px; }
+  .hue span { font: 500 60px/1.2 var(--ds-font-mono); }
+  .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .side + .swatches, .lead + .swatches, .lead + .tiles, .lead + .faces, .lead + .shapes, .lead + .screens { margin-top: 56px; }
+  .swatches.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chip { height: 128px; border-radius: 22px; box-shadow: inset 0 0 0 1.5px var(--ds-border); }
+  .swatches b { display: block; margin-top: 12px; font-size: 20px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+  .swatches span { color: var(--ds-text-dim); font: 18px var(--ds-font-mono); }
+
+  .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .faces div { padding: 32px; border-radius: 28px; background: var(--ds-card); box-shadow: 0 0 0 1.5px var(--ds-border); font-size: 28px; font-weight: 500; line-height: 1.3; }
+  .faces b { display: block; margin-bottom: 40px; font-size: 220px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+  .faces small { display: block; color: var(--ds-text-dim); font-size: 22px; font-weight: 400; }
+  .home { display: flex; align-items: center; gap: 20px; margin-top: 48px; font-size: 40px; }
+  .home .ds-icon { --ds-icon-size: 52px; margin-left: -4px; }
+  .scale { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; row-gap: 18px; }
+  .scale small { color: var(--ds-text-dim); font-size: 13px; }
+
+  .shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+  /* The three radii, six times their size */
+  .shapes div { zoom: 6; display: grid; place-items: center; height: 36px; background: var(--ds-card); box-shadow: 0 0 0 .4px var(--ds-border-strong); font-size: 15px; font-weight: 500; }
+  .corners { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .corners div { display: grid; place-items: center; height: 60px; background: var(--ds-card); box-shadow: 0 0 0 1px var(--ds-border-strong); }
+  .spaces { display: flex; align-items: end; justify-content: space-between; }
+  .spaces div { color: var(--ds-text-dim); font-size: 12px; text-align: center; }
+  .spaces i { display: block; margin: 0 auto 8px; border-radius: 2px; background: var(--ds-text-faint); }
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .levels > div { padding: 18px; border-radius: var(--ds-radius-m); font-weight: 500; }
+  .levels small { display: block; color: var(--ds-text-dim); font-size: 13px; font-weight: 400; }
+  .facts { display: flex; border-block: 1px solid var(--ds-border); }
+  .facts div { flex: auto; padding: 10px; border-left: 1px solid var(--ds-border); }
+  .facts div:first-child { padding-left: 0; border: 0; }
+  .facts dt { color: var(--ds-text-dim); font-size: 12px; }
+  .facts dd { margin: 2px 0 0; font-weight: 500; white-space: nowrap; }
+
+  .icons { display: grid; grid-template-columns: repeat(16, 1fr); gap: 26px 0; justify-items: center; margin: 0 -12px; }
+  .icons .ds-icon { --ds-icon-size: 48px; margin: 0; }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: center; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .near > * + :not(small, span) { margin-top: 28px; }
+  .near > h3 + * { margin-top: 0; }
+  .stack { display: grid; gap: 14px; }
+  .stack .row { gap: 6px; }
+  pre { margin: 0; }
+  label.row { gap: 8px; }
+  .still { position: static; }
+  .gauge { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+  .gauge svg { width: 150px; height: 150px; rotate: 135deg; }
+  .gauge circle { fill: none; stroke: var(--ds-field-hover); stroke-width: 13; stroke-linecap: round; }
+  .gauge circle + circle { stroke: var(--ds-accent); }
+  .gauge div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .gauge b { font-size: 1.5em; }
+  .spark { width: 100%; height: 46px; margin-top: 4px; }
+  .spark .grid { stroke: var(--ds-border); }
+  .spark .line { fill: none; stroke: var(--ds-accent); stroke-width: 2; stroke-linejoin: round; }
+  .spark .area { fill: color-mix(in srgb, var(--ds-accent) 14%, transparent); }
+
+  .ds-table tr:last-child td { border: 0; }
+
+  .screens { position: relative; height: 700px; margin-bottom: -80px; }
+  .screen { position: absolute; top: 0; left: 0; zoom: 1.75; width: 560px; overflow: hidden; border-radius: var(--ds-radius-l); background: var(--ds-window); box-shadow: 0 0 0 1px var(--ds-border), var(--ds-shadow-float); }
+  .screen .ds-app { grid-template-columns: 150px minmax(0, 1fr); height: 440px; }
+  .screen .ds-prose { padding: 8px 20px 28px; }
+  .screen .ds-main .ds-prose { max-width: 250px; margin: 0; }
+  .phone { top: 60px; left: auto; right: 0; width: 210px; height: 304px; border-radius: 28px; }
+  .phone nav { position: absolute; inset: auto 16px 16px; display: flex; justify-content: space-around; padding: 6px; border-radius: var(--ds-radius-full); background: var(--ds-card); box-shadow: 0 0 0 1px var(--ds-border), var(--ds-shadow-float); }
+  .phone .ds-prose { padding: 24px 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<section class="plate" data-plate="cover">
+  <div class="side"><div><h1 class="ds-display">Design</h1><p class="lead">A design system<br>for quiet interfaces</p></div><div class="tiles " data-tiles="folder search bell calendar camera shield_check edit* settings chart bookmark image lock star terminal moon link"></div></div>
+</section>
+
+<section class="plate" data-plate="color">
+  <div class="side"><div><h1 class="ds-display">Color</h1><p class="lead">Pure grays,<br>and a single hue</p></div><div class="hue"><b>accent</b><span data-hue></span></div></div>
+  <div class="swatches " data-swatches="window sidebar card elevated code popover"></div>
+  <div class="swatches " data-swatches="text text-dim text-faint border border-strong selected"></div>
+  <div class="swatches " data-swatches="primary primary-text accent-text accent-tint accent-tint-strong focus-ring"></div>
+</section>
+
+<section class="plate" data-plate="palette">
+  <h1 class="ds-display">Palette</h1><p class="lead">Status, content and the brand pair</p>
+  <div class="swatches " data-swatches="success warning error success-bg warning-bg error-bg"></div>
+  <div class="swatches " data-swatches="red orange yellow green cyan blue"></div>
+  <div class="swatches four" data-swatches="purple pink taupe ink"></div>
+</section>
+
+<section class="plate" data-plate="type">
+  <h1 class="ds-display">Type</h1><p class="lead">One typeface, three families</p>
+  <div class="faces"><div><b>Aa</b>Fluvent Sans Serif<small>For everything</small></div><div><b style="font-family:var(--ds-font-display)">Aa</b>Fluvent Serif<small>For large titles</small></div><div><b style="font-family:var(--ds-font-mono)">Aa</b>Fluvent Mono<small>For code</small></div></div>
+  <div class="home"><i data-i="link"></i><a class="ds-link" href="https://github.com/LubrieDev/Fluvent">github.com/LubrieDev/Fluvent</a></div>
+</section>
+
+<section class="plate" data-plate="scale">
+  <div class="scale near"><small>Display, 28 / 500</small><span class="ds-display">The shape of a calm page</span><small>Page title, 28 / 600</small><span style="font-size:28px;font-weight:600">Page title</span><small>Section, 20 / 600</small><span style="font-size:20px;font-weight:600">Section heading</span><small>Reading, 16 / 400</small><span style="font-size:16px">Long text breathes, up to 700 px wide</span><small>Interface, 14 / 400</small><span >Rows, descriptions and fields</span><small>Controls, 14 / 500</small><span style="font-weight:500">Buttons and labels</span><small>Tabular numbers</small><span class="ds-numeric">1,204.50 &nbsp; 9,871.25</span><small>Code, 0.875em</small><span class="ds-mono" style="font-size:.875em">const quiet = true;</span></div>
+</section>
+
+<section class="plate" data-plate="shape">
+  <h1 class="ds-display">Shape</h1><p class="lead">Three radii do most of the work</p>
+  <div class="shapes" data-radii="s m l"></div>
+  <div class="near"><div class="levels">
+    <div class="ds-card">Resting<small>A line and no shadow</small></div>
+    <div style="background:var(--ds-popover);box-shadow:0 0 0 1px var(--ds-border),var(--ds-shadow-menu)">Small layer<small>Suggestions</small></div>
+    <div style="background:var(--ds-popover);box-shadow:0 0 0 1px var(--ds-border),var(--ds-shadow-float)">Floating<small>Menus and modals</small></div>
+  </div></div>
+</section>
+
+<section class="plate" data-plate="measures">
+  <div class="near"><h3>Spacing</h3><div class="spaces" id="spaces"></div><h3>Radii</h3><div class="corners" data-radii="xs chip s ctl m l xl full"></div><h3>Sizes and durations</h3><dl class="facts" style="margin:0" data-facts="Control:control-h Header:header-h Sidebar:sidebar-w Reading_width:line-width Hover:dur-hover Transition:dur Slow:dur-slow"></dl></div>
+</section>
+
+<section class="plate" data-plate="icons">
+  <h1 class="ds-display">Icons</h1><p class="lead"><span data-count></span> drawings with one stroke</p>
+  <div class="tiles eight" data-tiles="home user heart mail camera music cloud cart compass rocket sparkles* leaf globe wifi cpu key function integral cube triangle flame gift trophy coffee"></div>
+</section>
+
+<section class="plate" data-plate="family">
+  <div class="icons" id="icons"></div>
+</section>
+
+<section class="plate" data-plate="controls">
+  <h1 class="ds-display">Controls</h1><p class="lead">Neutral until something is on</p>
+  <div class="near"><div class="row">
+    <button class="ds-btn ds-btn--primary">Publish</button><button class="ds-btn">Preview</button><button class="ds-btn"><i data-i="download"></i>Export</button><button class="ds-btn ds-btn--flat">Cancel</button><button class="ds-btn ds-btn--link">Learn more</button><button class="ds-btn ds-btn--danger">Delete</button><button class="ds-btn" disabled>Disabled</button><button class="ds-btn ds-btn--accent-toggle" aria-pressed="true"><i data-i="bookmark"></i>Following</button><button class="ds-icon-btn" title="Edit"><i data-i="edit"></i></button><button class="ds-chip-btn" title="Grid"><i data-i="grid"></i></button>
+  </div><div class="two"><div class="stack">
+      <input class="ds-input" placeholder="Title" aria-label="Title">
+      <label class="ds-input ds-search"><i data-i="search"></i><input placeholder="Search" aria-label="Search"></label>
+      <input type="range" class="ds-range" value="60" aria-label="Level">
+    </div><div class="stack">
+      <div><div class="ds-segmented"><button aria-pressed="true">Day</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div></div>
+      <div class="row" style="gap:24px"><label class="row"><input type="checkbox" class="ds-switch" checked> Notifications</label><label class="row"><input type="checkbox" class="ds-check" checked> Remember my choice</label></div>
+    </div></div></div>
+</section>
+
+<section class="plate" data-plate="layers">
+  <div class="near"><div class="two" style="grid-template-columns:210px minmax(0,1fr)"><div><div class="ds-menu still"><button><i data-i="copy"></i>Copy</button><button><i data-i="external"></i>Open in a new tab</button><hr><button><i data-i="trash"></i>Delete</button></div><div class="ds-tooltip" style="width:fit-content;margin-top:16px">Copy the link</div></div><div class="ds-modal" style="width:auto">
+      <div class="ds-modal__body"><div class="ds-modal__title">Publish this document?</div><p class="ds-dim" style="margin:0">Anyone with the link will be able to read it.</p></div>
+      <div class="ds-modal__actions"><button class="ds-btn">Cancel</button><button class="ds-btn ds-btn--primary">Publish</button></div>
+    </div></div><div class="ds-grid" style="grid-template-columns:1fr 1fr">
+    <button class="ds-choice" aria-pressed="true"><div><i data-i="book"></i><div style="font-size:1.15em;font-weight:600;margin-top:8px">Reading</div><div class="ds-dim">Wide margins, larger text.</div></div></button>
+    <button class="ds-choice" aria-pressed="false"><div><i data-i="edit"></i><div style="font-size:1.15em;font-weight:600;margin-top:8px">Writing</div><div class="ds-dim">Tools close at hand.</div></div></button>
+  </div></div>
+</section>
+
+<section class="plate" data-plate="content">
+  <h1 class="ds-display">Content</h1><p class="lead">Flat cards on a hairline</p>
+  <div class="near"><div class="two"><ul class="ds-list">
+      <li><i data-i="file_text"></i><div class="ds-list__title">Annual report<small>Edited today</small></div><span class="ds-pill ds-pill--ok">Published</span></li>
+      <li><i data-i="image"></i><div class="ds-list__title">Cover art<small>Edited on Monday</small></div><span class="ds-pill ds-pill--warn">In review</span></li>
+      <li><i data-i="folder"></i><div class="ds-list__title">Archive<small>24 documents</small></div><span class="ds-pill">Private</span></li>
+    </ul><div class="stack" style="gap:18px">
+      <div class="row"><span class="ds-pill">Neutral</span><span class="ds-pill ds-pill--ok"><span class="ds-dot ds-dot--ok"></span>Success</span><span class="ds-pill ds-pill--warn">Warning</span><span class="ds-pill ds-pill--bad">Error</span><span class="ds-pill ds-pill--accent">Accent</span></div>
+      <div class="row"><span class="ds-tag">#design</span><span><span class="ds-kbd">Ctrl</span> <span class="ds-kbd">K</span></span></div>
+      <div class="ds-bar"><span style="--value:35%"></span></div><div class="ds-bar ds-bar--high"><span style="--value:78%"></span></div><div class="ds-bar ds-bar--critical"><span style="--value:94%"></span></div>
+    </div><div class="ds-stat">
+      <div class="ds-stat__head"><i data-i="chart"></i>Readers</div><div class="ds-stat__value">8,412</div><div class="ds-stat__sub">Last 30 days</div>
+      <svg class="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 15.5H300M0 30.5H300M0 45.5H300"/><path class="area" d="M0 46V34L50 30L100 33L150 22L200 25L250 12L300 8V46Z"/><path class="line" d="M0 34L50 30L100 33L150 22L200 25L250 12L300 8"/></svg>
+    </div><div class="gauge">
+      <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" pathLength="100" stroke-dasharray="75 100"/><circle cx="75" cy="75" r="62" pathLength="100" stroke-dasharray="48 100"/></svg>
+      <div><b class="ds-numeric">64%</b><span class="ds-caption">Goal</span></div>
+    </div></div></div>
+</section>
+
+<section class="plate" data-plate="text">
+  <div class="near"><div class="two"><div class="stack">
+      <div class="ds-callout ds-callout--tip" style="margin:0"><div class="ds-callout__title"><i data-i="star"></i>Tip</div><div class="ds-callout__body">The type sets the color of the icon.</div></div>
+      <div class="ds-callout ds-callout--warning" style="margin:0"><div class="ds-callout__title"><i data-i="warning"></i>Warning</div><div class="ds-callout__body">Everything else stays neutral.</div></div>
+    </div><div class="ds-card" style="padding:4px 0"><table class="ds-table"><thead><tr><th>Document</th><th>Words</th><th>Updated</th></tr></thead>
+      <tbody><tr><td>Annual report</td><td>4,120</td><td>Today</td></tr><tr><td>Style guide</td><td>2,875</td><td>Yesterday</td></tr><tr><td>Release notes</td><td>640</td><td>Monday</td></tr></tbody></table></div></div><pre><code><span class="ds-tok-keyword">function</span> <span class="ds-tok-function">greet</span>(name) {
+  <span class="ds-tok-keyword">return</span> <span class="ds-tok-string">`Hello, ${name}`</span>; <span class="ds-tok-comment">// quiet by default</span>
+}</code></pre></div>
+</section>
+
+<section class="plate" data-plate="layout">
+  <h1 class="ds-display">Layout</h1><p class="lead">The same pieces, put together</p>
+  <div class="screens"><div class="screen"><div class="ds-app">
+      <div class="ds-sidebar"><div class="ds-sidebar__title">Journal</div><div class="ds-sidebar__scroll"><ul class="ds-nav">
+        <li><button aria-current="page"><i data-i="file_text"></i>Notes</button></li><li><button><i data-i="calendar"></i>Calendar</button></li><li><button><i data-i="star"></i>Favorites</button></li><li><button><i data-i="archive"></i>Archive</button></li>
+      </ul></div></div>
+      <div class="ds-main">
+        <div class="ds-header"><div class="ds-header__title">A walk by the river</div><button class="ds-icon-btn" title="Add to favorites"><i data-i="star"></i></button><div class="ds-winctl"><button class="min" title="Minimize"></button><button class="max" title="Maximize"></button><button class="close" title="Close"></button></div></div>
+        <div class="ds-prose"><p>The path was empty and the light came in low. <a href="#">Three herons</a> stood on the far bank, <mark>still as posts</mark>.</p><blockquote>Slow is a pace too.</blockquote><p>Next time, bring the small camera and leave the phone at home.</p><span class="ds-tag">#walks</span></div>
+      </div>
+    </div></div>
+    <div class="screen phone">
+      <div class="ds-prose"><div class="ds-display">A walk by the river</div><p>The path was empty and the light came in low.</p><blockquote>Slow is a pace too.</blockquote></div>
+      <nav><button class="ds-icon-btn" title="Home"><i data-i="home"></i></button><button class="ds-icon-btn" title="Search"><i data-i="search"></i></button><button class="ds-icon-btn" title="Calendar"><i data-i="calendar"></i></button></nav>
+    </div></div>
+</section>
+
+<script src="../icons/icons.js"></script>
+<script>
+const $$ = s => document.querySelectorAll(s);
+const token = n => getComputedStyle(document.documentElement).getPropertyValue(`--ds-${n}`).trim();
+
+if (params.has('plate')) $$('.plate').forEach(p => { if (p.dataset.plate !== params.get('plate')) p.remove(); });
+$$('[data-tiles]').forEach(e => { // a star marks the active one
+  e.innerHTML = e.dataset.tiles.split(' ').map(n => `<div${n.endsWith('*') ? ' class="on"' : ''}>${DESIGN_ICONS[n.replace('*', '')]}</div>`).join('');
+});
+$$('[data-hue]').forEach(e => { e.textContent = token('accent'); });
+$$('[data-count]').forEach(e => { e.textContent = Object.keys(DESIGN_ICONS).length; });
+$$('i[data-i]').forEach(e => { e.outerHTML = DESIGN_ICONS[e.dataset.i]; });
+$$('#icons').forEach(e => { e.innerHTML = Object.values(DESIGN_ICON_GROUPS).flat().map(n => DESIGN_ICONS[n]).join(''); });
+
+/* A color as people write it: #rrggbb, or black / white with its opacity. */
+const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+function label(color) {
+  canvas.clearRect(0, 0, 1, 1);
+  canvas.fillStyle = color;
+  canvas.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data;
+  if (a === 255) return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  const base = r + g + b < 30 ? 'black' : r + g + b > 735 ? 'white' : 'accent';
+  const alpha = color.match(/[,/]\s*([\d.]+)\)$/); // exact, the canvas rounds it
+  return `${base} ${+(alpha ? alpha[1] * 100 : a / 2.55).toFixed(1)}%`;
+}
+$$('[data-swatches]').forEach(box => {
+  box.innerHTML = box.dataset.swatches.split(' ').map(n => `<div><div class="chip" style="background:var(--ds-${n})"></div><b>${n}</b><span></span></div>`).join('');
+  [...box.children].forEach(s => { s.lastChild.textContent = label(getComputedStyle(s.firstChild).backgroundColor); });
+});
+$$('[data-radii]').forEach(e => { e.innerHTML = e.dataset.radii.split(' ').map(n => `<div style="border-radius:var(--ds-radius-${n})">${n === 'full' ? 'full' : parseInt(token('radius-' + n))}</div>`).join(''); });
+$$('#spaces').forEach(e => { e.innerHTML = Array.from({ length: 12 }, (_, i) => parseInt(token(`space-${i + 1}`))).map(n => `<div><i style="width:${n}px;height:${n}px"></i>${n}</div>`).join(''); });
+$$('[data-facts]').forEach(e => {
+  e.innerHTML = e.dataset.facts.split(' ').map(f => f.split(':')).map(([title, n]) => {
+    const value = token(n).replace(/^clamp\((\d+)px,.*?(\d+)px\)$/, '$1–$2px').replace(/(\d)(px|ms)$/, '$1 $2');
+    return `<div><dt>${title.replace('_', ' ')}</dt><dd>${value}</dd></div>`;
+  }).join('');
+});
+
+/* Motion. Every piece has its own moment: nothing starts at the same time, and it all ends in the
+   resting page. A plate is a clock, seek(ms), that the page or render.py moves forward. */
+const SOFT = token('ease-soft'), LAND = token('ease-land');
+const ENTER = parseFloat(token('dur-enter')), SHIFT = parseFloat(token('shift'));
+
+function choreograph(plate) {
+  const moves = [], ticks = [];
+  const all = s => typeof s === 'string' ? [...plate.querySelectorAll(s)] : [s].flat();
+  /* Pieces come from `from` to where they rest. `every` is a step, or a function of the index. */
+  const move = (s, from, at, { every = 0, dur = ENTER, ease = LAND, to = {}, pseudo } = {}) => all(s).forEach((e, i) => {
+    const a = e.animate([from, to], { delay: at + (typeof every === 'function' ? every(i, e) : i * every), duration: dur, easing: ease, fill: 'backwards', pseudoElement: pseudo });
+    a.pause();
+    moves.push(a);
+  });
+  /* For what CSS cannot move, such as a number: an empty animation lends its curve. */
+  const tick = (at, dur, apply) => {
+    const a = plate.animate([], { delay: at, duration: dur, easing: SOFT, fill: 'both' });
+    a.pause();
+    moves.push(a);
+    ticks.push(() => apply(a.effect.getComputedTiming().progress));
+  };
+  const rise = (s, at, o = {}) => move(s, { opacity: 0, translate: `0 ${o.y ?? SHIFT}px` }, at, o);
+  const slide = (s, at, o = {}) => move(s, { opacity: 0, translate: `${o.x ?? -32}px 0` }, at, o);
+  const pop = (s, at, o = {}) => move(s, { opacity: 0, scale: o.scale ?? .7 }, at, o);
+  const wipe = (s, at, o = {}) => move(s, { clipPath: 'inset(-20px 100% -20px -20px)' }, at, { ease: SOFT, to: { clipPath: 'inset(-20px -20px -20px -20px)' }, ...o });
+  const draw = (s, at, o = {}) => all(s).forEach((e, i) => e.querySelectorAll('path').forEach((p, k) => {
+    p.setAttribute('pathLength', 1);
+    move(p, { strokeDasharray: '1 1', strokeDashoffset: 1 }, at + (typeof o.every === 'function' ? o.every(i) : i * (o.every ?? 0)) + k * 90, { dur: 750, ease: SOFT, to: { strokeDasharray: '1 1', strokeDashoffset: 0 } });
+  }));
+  const count = (s, at, dur) => all(s).forEach(e => {
+    const text = e.textContent, end = parseInt(text.replace(/\D/g, ''));
+    tick(at, dur, x => { e.textContent = x === 1 ? text : text.replace(/[\d,]+/, Math.round(end * x).toLocaleString('en-US')); });
+  });
+  const diagonal = (columns, step) => i => (i % columns + Math.floor(i / columns) * 1.6) * step;
+
+  move('h1', { opacity: 0, translate: '0 56px' }, 0, { dur: 1000 });
+  rise('.lead', 180, { dur: 900 });
+
+  ({
+    cover() {
+      const around = i => Math.hypot(i % 4 - 2, Math.floor(i / 4) - 1) * 170 + i % 3 * 45;
+      const others = all('.tiles div:not(.on)');
+      const place = e => all('.tiles div').indexOf(e);
+      others.forEach(e => { pop(e, 250 + around(place(e)), { scale: .6, dur: 900 }); draw(e, 420 + around(place(e))); });
+      pop('.tiles .on', 1250, { scale: .2, dur: 900, ease: SOFT });
+      draw('.tiles .on', 1600);
+    },
+    color() {
+      move('.hue', { clipPath: 'inset(0 0 0 100% round 28px)' }, 250, { dur: 1100, ease: SOFT, to: { clipPath: 'inset(0 0 0 0% round 28px)' } });
+      rise('.hue > *', 850, { every: 110, y: 20 });
+      all('.swatches').forEach((row, r) => {
+        pop([...row.querySelectorAll('.chip')], 600 + r * 210, { every: 75, scale: .6 });
+        rise([...row.querySelectorAll('b, span')], 800 + r * 210, { every: 38, y: 10, dur: 600 });
+      });
+    },
+    palette() {
+      all('.swatches').forEach((row, r) => {
+        const back = r % 2, n = row.children.length;
+        move([...row.querySelectorAll('.chip')], { opacity: 0, translate: `${back ? 90 : -90}px 0`, scale: .8 }, 380 + r * 260, { every: i => (back ? n - 1 - i : i) * 80, dur: 950 });
+        rise([...row.querySelectorAll('b, span')], 750 + r * 260, { every: i => (back ? n - 1 - (i >> 1) : i >> 1) * 80, y: 10, dur: 600 });
+      });
+    },
+    type() {
+      rise('.faces > div', 350, { every: 190, y: 90, dur: 1100, ease: SOFT });
+      move('.faces b', { opacity: 0, translate: '0 70px' }, 720, { every: 190, dur: 950 });
+      rise('.faces small', 1100, { every: 190, y: 12, dur: 600 });
+      draw('.home', 1500);
+      wipe('.home a', 1550, { dur: 1000 });
+    },
+    scale() {
+      move('.scale > span', { opacity: 0, translate: '70px 0' }, 100, { every: 130, dur: 1000 });
+      rise('.scale > small', 0, { every: 130, y: 0, dur: 700 });
+    },
+    shape() {
+      rise('.shapes div', 350, { every: 150, y: 10, dur: 900 });
+      move('.shapes div', { borderRadius: '0px' }, 750, { every: 170, dur: 1100, ease: SOFT });
+      rise('.levels > div', 950, { every: 170, y: 34, dur: 950 });
+      move('.levels > div', { boxShadow: '0 0 0 1px var(--ds-border), 0 0 0 transparent' }, 1500, { every: 130, dur: 900, ease: SOFT });
+    },
+    measures() {
+      rise('h3', 0, { every: 380, y: 14 });
+      move('.spaces i', { scale: 0, transformOrigin: 'bottom' }, 150, { every: 60, dur: 900, to: { transformOrigin: 'bottom' } });
+      rise('.spaces div', 150, { every: 60, y: 0, dur: 500 });
+      pop('.corners div', 600, { every: 70, scale: .7 });
+      move('.corners div', { borderRadius: '0px' }, 850, { every: 90, dur: 900, ease: SOFT });
+      wipe('.facts', 950, { dur: 1200 });
+      rise('.facts dt, .facts dd', 1100, { every: 45, y: 12, dur: 700 });
+    },
+    icons() {
+      const wave = diagonal(8, 75);
+      count('[data-count]', 180, 1500);
+      pop('.tiles div:not(.on)', 380, { every: (_, e) => wave(all('.tiles div').indexOf(e)), scale: .6 });
+      all('.tiles div:not(.on)').forEach(e => draw(e, 520 + wave(all('.tiles div').indexOf(e))));
+      pop('.tiles .on', 1500, { scale: .2, dur: 900, ease: SOFT });
+      draw('.tiles .on', 1800);
+    },
+    family() {
+      const rows = Math.ceil(all('#icons svg').length / 16);
+      pop('#icons svg', 0, { every: i => Math.hypot(i % 16 - 7.5, (Math.floor(i / 16) - rows / 2) * .8) * 110 + i * 37 % 160, scale: .3, dur: 650 });
+    },
+    controls() {
+      rise('.near > .row > *', 380, { every: i => i * 65 + i % 2 * 40, y: 22 });
+      const [fields, choices] = all('.two > .stack');
+      wipe([...fields.children].slice(0, 2), 850, { every: 160, dur: 950 });
+      rise('.ds-range', 1150, { y: 0, dur: 500 });
+      const range = all('.ds-range')[0], end = +range.value;
+      range.step = 'any';
+      tick(1250, 1300, x => { range.value = end * x; });
+      rise('.ds-segmented', 950, { y: 18 });
+      rise([...choices.querySelectorAll('label')], 1100, { every: 170, y: 18 });
+      move('.ds-switch', { background: 'var(--ds-field-hover)' }, 1650, { dur: 600, ease: SOFT });
+      move('.ds-switch', { translate: '0 0' }, 1650, { dur: 600, ease: SOFT, pseudo: '::after' });
+      move('.ds-check', { background: 'var(--ds-field-hover)' }, 1950, { dur: 450, ease: SOFT });
+      move('.ds-check', { scale: 0 }, 2000, { dur: 550, pseudo: '::after' });
+    },
+    layers() {
+      move('.ds-menu', { opacity: 0, scale: .85, transformOrigin: '0 0' }, 0, { dur: 850, to: { transformOrigin: '0 0' } });
+      slide('.ds-menu > *', 200, { every: 90, x: -16, dur: 700 });
+      move('.ds-modal', { opacity: 0, translate: '0 60px', scale: .94 }, 380, { dur: 1100, ease: SOFT });
+      rise('.ds-modal__title, .ds-modal p, .ds-modal button', 850, { every: 100, y: 14, dur: 700 });
+      pop('.ds-tooltip', 1050, { scale: .8, dur: 600 });
+      rise('.ds-choice', 900, { every: 200, y: 50, dur: 1000 });
+      draw('.ds-choice', 1350, { every: 200 });
+    },
+    content() {
+      rise('.ds-list', 350, { y: 60, dur: 1000, ease: SOFT });
+      slide('.ds-list li > *', 700, { every: 60, x: -18, dur: 700 });
+      pop('.stack .row > *', 650, { every: 70 });
+      move('.ds-bar > span', { width: 0 }, 1050, { every: 160, dur: 1200, ease: SOFT });
+      rise('.ds-bar', 950, { every: 120, y: 0, dur: 500 });
+      rise('.ds-stat', 750, { y: 60, dur: 1000, ease: SOFT });
+      count('.ds-stat__value', 1150, 1300);
+      wipe('.spark .area, .spark .line', 1300, { dur: 1300 });
+      rise('.gauge', 950, { y: 0, dur: 600 });
+      move('.gauge circle + circle', { strokeDasharray: '0 100' }, 1250, { dur: 1400, ease: SOFT, to: { strokeDasharray: '48 100' } });
+      count('.gauge b', 1250, 1400);
+    },
+    text() {
+      slide('.ds-callout', 0, { every: 220, x: -60, dur: 1000 });
+      draw('.ds-callout__title', 450, { every: 220 });
+      rise('.ds-card', 300, { y: 50, dur: 1000 });
+      rise('.ds-table tr', 600, { every: 130, y: 16, dur: 700 });
+      rise('pre', 850, { y: 50, dur: 1000 });
+      const code = all('pre code')[0];
+      code.innerHTML = code.innerHTML.split('\n').map(l => `<span style="display:block">${l}</span>`).join('');
+      wipe([...code.children], 1250, { every: 300, dur: 900 });
+    },
+    layout() {
+      const [app, phone] = all('.screen');
+      move(app, { opacity: 0, translate: '0 130px', scale: .95 }, 300, { dur: 1200, ease: SOFT });
+      rise('.ds-sidebar__title, .ds-header__title', 850, { every: 80, y: 10, dur: 700 });
+      slide('.ds-nav li', 900, { every: 90, x: -20, dur: 750 });
+      pop('.ds-header button', 1050, { every: 70, dur: 600 });
+      rise('.ds-main .ds-prose > *', 1000, { every: 120, y: 20 });
+      move(phone, { opacity: 0, translate: '40px 170px', scale: .92 }, 850, { dur: 1300, ease: SOFT });
+      rise('.phone .ds-prose > *', 1500, { every: 120, y: 18 });
+      move('.phone nav', { opacity: 0, translate: '0 40px' }, 1700, { dur: 900 });
+      pop('.phone nav button', 1950, { every: 90, dur: 600 });
+    },
+  })[plate.dataset.plate]();
+
+  const length = Math.max(...moves.map(a => a.effect.getComputedTiming().endTime));
+  return {
+    length,
+    seek(ms) {
+      moves.forEach(a => { a.currentTime = ms; });
+      ticks.forEach(t => t());
+    },
+  };
+}
+
+if (params.has('record')) {
+  window.clock = choreograph($$('.plate')[0]);
+} else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const watcher = new IntersectionObserver(seen => seen.filter(s => s.isIntersecting).forEach(({ target }) => {
+    watcher.unobserve(target);
+    const start = performance.now(), { seek, length } = target.clock;
+    requestAnimationFrame(function step(now) {
+      seek(now - start);
+      if (now - start < length) requestAnimationFrame(step);
+    });
+  }), { threshold: .35 });
+  $$('.plate').forEach(p => { p.clock = choreograph(p); p.clock.seek(0); watcher.observe(p); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ray</title>
+  <path d="M5.5,17.5L23,6.5"/>
+  <path d="M21.74,10.93L23,6.5L18.47,5.71"/>
+  <path fill="currentColor" d="M4.4,17.5A1.1,1.1 0 1,0 6.6,17.5A1.1,1.1 0 1,0 4.4,17.5Z M12.8,12.22A1.1,1.1 0 1,0 15,12.22A1.1,1.1 0 1,0 12.8,12.22Z"/>
+</svg>

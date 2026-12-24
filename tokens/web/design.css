@@ -29,6 +29,12 @@
   font-weight: 400 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Fluvent Mono";
+  src: url("../../fonts/FluventMono-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 /* --- 1 · Tokens ------------------------------------------------ */
 :root {
@@ -106,7 +112,7 @@
 
   /* Type */
   --ds-font: "Fluvent Sans Serif", system-ui, sans-serif;
-  --ds-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --ds-font-mono: "Fluvent Mono", ui-monospace, monospace;
   --ds-font-display: "Fluvent Serif", Georgia, serif;
   --ds-fs-xs: 11px;
   --ds-fs-s: 12px;
@@ -155,7 +161,16 @@
   --ds-dur-hover: 120ms;
   --ds-dur: 150ms;
   --ds-dur-card: 160ms;
+  --ds-dur-swap: 220ms;
+  --ds-dur-float: 240ms;
   --ds-dur-slow: 300ms;
+  --ds-dur-enter: 800ms;
+  --ds-dur-enter-l: 1000ms;
+  --ds-ease-land: cubic-bezier(0.2, 0.7, 0.1, 1);  /* small pieces: quick start, long landing */
+  --ds-ease-soft: cubic-bezier(0.45, 0, 0.1, 1);   /* large pieces: slow start, long landing */
+  --ds-stagger: 80ms;
+  --ds-shift: 28px;
+  --ds-shift-l: 72px;
   --ds-transition:
     background-color var(--ds-dur) ease,
     border-color var(--ds-dur) ease,
@@ -378,7 +393,7 @@ h1, h2, h3, h4, strong, b { font-weight: 600; }
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  transition: translate var(--ds-dur) ease;
+  transition: translate var(--ds-dur-swap) var(--ds-ease-land);
 }
 .ds-switch:checked { background: var(--ds-accent); box-shadow: none; }
 .ds-switch:checked::after { translate: 18px 0; }
@@ -405,7 +420,49 @@ h1, h2, h3, h4, strong, b { font-weight: 600; }
 }
 
 /* Range */
-.ds-range { accent-color: var(--ds-accent); }
+/* Drawn here and not by the browser, so it looks the same everywhere.
+   Firefox paints the filled part with its own pseudo-element; Chromium and
+   Safari have none, so the thumb paints it with a border image to its left. */
+.ds-range {
+  --track: 4px;
+  --thumb: 16px;
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--ds-radius-chip);
+  background: none;
+  cursor: pointer;
+}
+.ds-range::-webkit-slider-runnable-track {
+  height: var(--thumb);
+  background: linear-gradient(var(--ds-field-hover) 0 0) center / 100% var(--track) no-repeat;
+}
+.ds-range::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+  border-image: linear-gradient(90deg, var(--ds-accent) 50%, transparent 0) 0 1 / calc(50% - var(--track) / 2) 100vw / 0 100vw;
+}
+.ds-range::-moz-range-track { height: var(--track); border-radius: var(--ds-radius-full); background: var(--ds-field-hover); }
+.ds-range::-moz-range-progress { height: var(--track); border-radius: var(--ds-radius-full); background: var(--ds-accent); }
+.ds-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+}
+.ds-range:disabled { opacity: 0.4; cursor: default; }
 
 /* --- 6 · Surfaces: cards, hero, lists -------------------------- */
 .ds-card {
@@ -548,7 +605,7 @@ h1, h2, h3, h4, strong, b { font-weight: 600; }
   width: var(--value, 0%);
   border-radius: inherit;
   background: var(--ds-accent);
-  transition: width var(--ds-dur-slow) ease-out, background-color var(--ds-dur-slow) ease-out;
+  transition: width var(--ds-dur-slow) var(--ds-ease-land), background-color var(--ds-dur-slow) ease-out;
 }
 .ds-bar--high > span { background: var(--ds-warning); }
 .ds-bar--critical > span { background: var(--ds-error); }
@@ -627,7 +684,7 @@ h1, h2, h3, h4, strong, b { font-weight: 600; }
   font-weight: 500;
   letter-spacing: 0.01em;
 }
-.ds-section .ds-icon { --ds-icon-size: 16px; opacity: 0.8; transition: rotate 200ms ease-out; }
+.ds-section .ds-icon { --ds-icon-size: 16px; opacity: 0.8; transition: rotate 200ms var(--ds-ease-land); }
 .ds-section[aria-expanded="false"] .ds-icon { rotate: -90deg; }
 
 .ds-nav { display: flex; flex-direction: column; gap: 2px; padding: 0; margin: 0; list-style: none; }
@@ -869,7 +926,56 @@ pre code { padding: 0; background: none; font-size: inherit; }
 @keyframes ds-turn { 35% { rotate: -35deg; } 70% { rotate: 12deg; } }
 @keyframes ds-spin { to { rotate: 1turn; } }
 
-/* --- 12 · Accessibility ---------------------------------------- */
+/* --- 12 · Entrances --------------------------------------------
+   Something arrives: a page, a view, a layer. It enters once and rests.
+     data-enter="rise"     this element enters
+     data-stagger="rise"   its children enter, one after another
+     data-scene            what is inside waits until it is seen (motion.js)
+     --ds-wait: 300ms      starts later
+   Kinds: rise, slide, pop, window, wipe, draw, fill, fade, float. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-enter], [data-stagger] > *, :is([data-enter="draw"], [data-stagger="draw"]) path {
+    animation: var(--ds-dur-enter) var(--ds-ease-land) calc(var(--ds-wait, 0ms) + var(--ds-i, 0) * var(--ds-stagger)) backwards;
+    animation-play-state: var(--ds-play, running);
+  }
+  :is([data-enter="rise"], [data-stagger="rise"] > *) { animation-name: ds-enter-rise; }
+  :is([data-enter="slide"], [data-stagger="slide"] > *) { animation-name: ds-enter-slide; }
+  :is([data-enter="pop"], [data-stagger="pop"] > *) { animation-name: ds-enter-pop; }
+  :is([data-enter="window"], [data-stagger="window"] > *) { animation-name: ds-enter-window; animation-duration: var(--ds-dur-enter-l); animation-timing-function: var(--ds-ease-soft); }
+  :is([data-enter="wipe"], [data-stagger="wipe"] > *) { animation-name: ds-enter-wipe; animation-duration: var(--ds-dur-enter-l); animation-timing-function: var(--ds-ease-soft); }
+  :is([data-enter="fill"], [data-stagger="fill"] > *) { animation-name: ds-enter-fill; animation-duration: var(--ds-dur-enter-l); animation-timing-function: var(--ds-ease-soft); }
+  /* On an icon. Its paths need pathLength="1", which motion.js adds. */
+  :is([data-enter="draw"], [data-stagger="draw"]) path { animation-name: ds-enter-draw; animation-timing-function: var(--ds-ease-soft); }
+  /* Answers to a click: short, so that nobody waits. */
+  :is([data-enter="fade"], [data-stagger="fade"] > *) { animation-name: ds-enter-fade; animation-duration: var(--ds-dur-float); }
+  :is([data-enter="float"], [data-stagger="float"] > *) { animation-name: ds-enter-float; animation-duration: var(--ds-dur-float); }
+
+  .ds-motion [data-scene] { --ds-play: paused; }
+  .ds-motion [data-scene][data-seen] { --ds-play: running; }
+
+  [data-stagger] > :nth-child(2) { --ds-i: 1; }
+  [data-stagger] > :nth-child(3) { --ds-i: 2; }
+  [data-stagger] > :nth-child(4) { --ds-i: 3; }
+  [data-stagger] > :nth-child(5) { --ds-i: 4; }
+  [data-stagger] > :nth-child(6) { --ds-i: 5; }
+  [data-stagger] > :nth-child(7) { --ds-i: 6; }
+  [data-stagger] > :nth-child(8) { --ds-i: 7; }
+  [data-stagger] > :nth-child(9) { --ds-i: 8; }
+  [data-stagger] > :nth-child(10) { --ds-i: 9; }
+  [data-stagger] > :nth-child(11) { --ds-i: 10; }
+  [data-stagger] > :nth-child(n + 12) { --ds-i: 11; }  /* the rest arrive together */
+}
+@keyframes ds-enter-rise { from { opacity: 0; translate: 0 var(--ds-shift); } }
+@keyframes ds-enter-slide { from { opacity: 0; translate: calc(var(--ds-shift) * -1) 0; } }
+@keyframes ds-enter-pop { from { opacity: 0; scale: 0.7; } }
+@keyframes ds-enter-window { from { opacity: 0; translate: 0 var(--ds-shift-l); scale: 0.96; } }
+@keyframes ds-enter-wipe { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+@keyframes ds-enter-fill { from { width: 0; } }
+@keyframes ds-enter-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes ds-enter-fade { from { opacity: 0; } }
+@keyframes ds-enter-float { from { opacity: 0; translate: 0 8px; scale: 0.97; } }
+
+/* --- 13 · Accessibility ---------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

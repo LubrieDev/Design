@@ -7,8 +7,9 @@
 
 /* --- Typography ----------------------------------------------------------
    Fluvent Sans Serif, with body text at a regular weight and headers only
-   slightly heavier. Install the variable font from fonts/; without it
-   Cantarell or Ubuntu keep the layout. */
+   slightly heavier, and Fluvent Mono for code and logs. Install the variable
+   fonts from fonts/; without them Cantarell, Ubuntu and the system monospace
+   keep the layout. */
 window,
 popover,
 menu,
@@ -60,7 +61,7 @@ statuspage .description {
 }
 .mono,
 .monospace {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: "Fluvent Mono", monospace;
 }
 .section-title {
   font-size: 1em;
@@ -651,14 +652,14 @@ levelbar.usage.critical block.filled {
 
 /* --- Console and log ------------------------------------------------------ */
 .console {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: "Fluvent Mono", monospace;
   font-size: 0.88em;
   padding: 10px 12px;
   border-radius: 10px;
   background: @ui_field;
 }
 .log-row {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: "Fluvent Mono", monospace;
   font-size: 0.86em;
   padding: 1px 8px;
 }
@@ -707,7 +708,7 @@ levelbar.usage.critical block.filled {
   border-radius: 8px;
 }
 .kbd {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: "Fluvent Mono", monospace;
   font-size: 0.82em;
   padding: 1px 6px;
   border-radius: 5px;

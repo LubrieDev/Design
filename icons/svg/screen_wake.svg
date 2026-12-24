@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Turn screen on</title>
+  <path d="M12.2,5H15.8Q18,5 18,7.2V16.8Q18,19 15.8,19H12.2Q10,19 10,16.8V7.2Q10,5 12.2,5Z"/>
+  <path d="M13,15.8H15"/>
+  <path d="M7.2,5.9L5.1,3.8 M20.8,5.9L22.9,3.8 M7.2,18.1L5.1,20.2 M20.8,18.1L22.9,20.2"/>
+</svg>
